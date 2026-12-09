@@ -1,0 +1,2887 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tableau de bord — Mes projets (19 novembre 2026)</title>
+<meta name="description" content="Tableau de bord de six projets, à la date du 19 novembre 2026 : ce qui est fait, ce qui reste, la prochaine étape de chacun, la veille et le condensé.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+<style>
+:root{
+  /* Palette de test — indigo sur gris-bleu (remplace le crème/teal) */
+  --bg:#f1f3fa;
+  --surface:#ffffff;
+  --surface-alt:#e9ecf7;
+  --ink:#15171f;
+  --ink-2:#3b4152;
+  --dim:#646b7e;
+  --line:#dce1ef;
+  --line-soft:#e9ecf6;
+  --accent:#4338ca;
+  --accent-bg:#eef0ff;
+  --accent-bd:#c5c9fb;
+  --blue:#1d4ed8;
+  --blue-bg:#eff6ff;
+  --blue-bd:#bfdbfe;
+  --ok:#15803d;
+  --ok-bar:#16a34a;
+  --ok-bg:#f0fdf4;
+  --ok-bd:#bbf7d0;
+  --enc:#a16207;
+  --enc-bar:#ca8a04;
+  --enc-bg:#fefce8;
+  --enc-bd:#fde68a;
+  --cad:#7e22ce;
+  --cad-bar:#9333ea;
+  --cad-bg:#faf5ff;
+  --cad-bd:#e9d5ff;
+  --warn-bg:#fefce8;
+  --warn-bd:#fde68a;
+  --warn-ink:#4d3c0f;
+  --rien:#b91c1c;
+  --rien-bg:#fef2f2;
+  --rien-bd:#fecaca;
+  --radius:14px;
+  --shadow:0 1px 3px rgba(21,23,31,.05);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent)}
+.topbar .accueil-lien{color:var(--dim);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:999px;border:1px solid transparent}
+.topbar .accueil-lien:hover{color:var(--accent);border-color:var(--accent-bd);background:var(--accent-bg)}
+
+/* Navigation collante */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:rgba(249,247,242,.92);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{
+  max-width:840px;
+  margin:0 auto;
+  padding:10px 20px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-weight:800;
+  font-size:15px;
+  letter-spacing:-.015em;
+  color:var(--ink);
+  text-decoration:none;
+  margin-right:4px;
+}
+.brand-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 0 3px rgba(67,56,202,.15);
+}
+.navlinks{
+  display:flex;
+  gap:4px;
+  flex-wrap:wrap;
+  flex:1 1 auto;
+}
+.navlinks a{
+  font-size:13.2px;
+  font-weight:500;
+  color:var(--ink-2);
+  text-decoration:none;
+  padding:5px 9px;
+  border-radius:8px;
+  transition:background .15s,color .15s;
+}
+.navlinks a:hover{
+  background:var(--surface-alt);
+  color:var(--accent);
+}
+.top-actions{
+  display:flex;
+  gap:6px;
+  align-items:center;
+}
+.btn-top{
+  font:inherit;
+  font-size:12.5px;
+  font-weight:600;
+  padding:6px 11px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink-2);
+  cursor:pointer;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.btn-top:hover{border-color:var(--accent);color:var(--accent)}
+.btn-top.primary{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#fff;
+}
+.btn-top.primary:hover{filter:brightness(1.07);color:#fff}
+
+/* Conteneur principal */
+.envel{
+  max-width:840px;
+  margin:0 auto;
+  padding:34px 20px 110px;
+}
+h1{
+  font-size:clamp(29px,5.2vw,40px);
+  margin:0 0 6px;
+  letter-spacing:-.03em;
+  line-height:1.12;
+}
+.date{
+  color:var(--dim);
+  font-size:14.2px;
+  margin:0 0 12px;
+}
+.date b{color:var(--ink-2)}
+.chapo{
+  color:var(--ink-2);
+  font-size:15.5px;
+  margin:0 0 22px;
+  max-width:64ch;
+}
+.chapo b{color:var(--ink)}
+
+/* Bannière photo */
+.banniere{
+  display:block;
+  width:100%;
+  height:230px;
+  object-fit:cover;
+  object-position:center;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  margin:0 0 22px;
+  box-shadow:var(--shadow);
+}
+
+/* Bandeau KPI */
+.resume{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:11px;
+  margin:0 0 18px;
+}
+.kpi{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:15px 16px;
+  box-shadow:var(--shadow);
+}
+.kpi b{
+  display:block;
+  font-size:26px;
+  line-height:1.15;
+  letter-spacing:-.025em;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink);
+}
+.kpi.kpi-accent b{color:var(--accent)}
+.kpi span{
+  display:block;
+  margin-top:4px;
+  font-size:11.5px;
+  color:var(--dim);
+  text-transform:uppercase;
+  letter-spacing:.075em;
+  font-weight:600;
+}
+.kpi .sub{
+  margin-top:4px;
+  font-size:11.5px;
+  color:var(--dim);
+  text-transform:none;
+  letter-spacing:0;
+  font-weight:400;
+}
+.mini-bar{
+  height:5px;
+  background:var(--surface-alt);
+  border-radius:99px;
+  overflow:hidden;
+  margin-top:8px;
+}
+.mini-bar i{
+  display:block;
+  height:100%;
+  background:var(--accent);
+  border-radius:99px;
+  transition:width .3s ease;
+}
+
+/* Encart En construction */
+.chantier{
+  background:var(--warn-bg);
+  border:1px solid var(--warn-bd);
+  border-left:4px solid #ca8a04;
+  border-radius:11px;
+  padding:14px 18px;
+  margin:0 0 28px;
+}
+.chantier b.eyebrow{
+  display:inline-block;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.11em;
+  color:var(--enc);
+  margin-bottom:5px;
+}
+.chantier p{margin:0;font-size:14.4px;color:var(--warn-ink);line-height:1.58}
+.chantier p.v{margin-top:6px;font-size:12.6px;color:#6b5514}
+
+/* Titres de section */
+h2.sect{
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:var(--dim);
+  margin:38px 0 14px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:8px;
+  font-weight:700;
+  scroll-margin-top:68px;
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:10px;
+  flex-wrap:wrap;
+}
+h2.sect small{
+  font-size:11.5px;
+  text-transform:none;
+  letter-spacing:0;
+  font-weight:500;
+  color:var(--dim);
+}
+
+/* Bloc Prochaines actions (Focus) */
+.focus-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:6px 18px;
+  box-shadow:var(--shadow);
+}
+.focus-row{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:6px 14px;
+  align-items:center;
+  padding:13px 0;
+  border-bottom:1px solid var(--line-soft);
+}
+.focus-row:last-child{border-bottom:0}
+.focus-proj{
+  font-size:13px;
+  font-weight:700;
+  color:var(--dim);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.focus-pct{
+  font-variant-numeric:tabular-nums;
+  font-size:11.5px;
+  padding:1px 7px;
+  border-radius:99px;
+  background:var(--surface-alt);
+  color:var(--ink-2);
+  font-weight:600;
+}
+.focus-act{
+  font-size:15.2px;
+  font-weight:650;
+  color:var(--ink);
+  margin-top:2px;
+}
+.focus-act::before{content:"→ ";color:var(--accent);font-weight:800}
+.focus-go{
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--accent);
+  text-decoration:none;
+  padding:6px 11px;
+  border:1px solid var(--accent-bd);
+  background:var(--accent-bg);
+  border-radius:8px;
+  white-space:nowrap;
+  transition:background .15s,color .15s;
+}
+.focus-go:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.focus-open{
+  margin-top:10px;
+  padding:11px 15px;
+  border-radius:10px;
+  background:var(--surface-alt);
+  font-size:13.4px;
+  color:var(--ink-2);
+  line-height:1.55;
+}
+.focus-open b{color:var(--ink)}
+
+/* Barres D'un coup d'oeil */
+.overview{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:8px 18px;
+  box-shadow:var(--shadow);
+}
+.b{
+  display:grid;
+  grid-template-columns:1fr 120px 58px 48px;
+  gap:12px;
+  align-items:center;
+  padding:9px 4px;
+  font-size:14.2px;
+  border-bottom:1px solid var(--line-soft);
+  text-decoration:none;
+  color:inherit;
+  border-radius:8px;
+  transition:background .12s;
+}
+.b:last-child{border-bottom:0}
+.b:hover{background:var(--surface-alt)}
+.bn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-weight:600}
+.bb{height:8px;background:#e5e9f5;border-radius:99px;overflow:hidden}
+.bb i{display:block;height:100%;border-radius:99px;transition:width .3s ease}
+.bc{text-align:right;color:var(--dim);font-variant-numeric:tabular-nums;font-size:12.5px}
+.bp{text-align:right;color:var(--ink-2);font-variant-numeric:tabular-nums;font-size:13px;font-weight:700}
+i.fini{background:var(--ok-bar)}
+i.encours{background:var(--enc-bar)}
+i.cadre{background:var(--cad-bar)}
+
+/* Barre de filtres et outils */
+.toolbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:0 0 14px;
+}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{
+  font:inherit;
+  font-size:12.8px;
+  font-weight:600;
+  padding:6px 12px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink-2);
+  cursor:pointer;
+  transition:all .15s;
+}
+.pill:hover{border-color:var(--accent);color:var(--accent)}
+.pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.tool-right{display:flex;gap:6px;flex-wrap:wrap}
+.btn-sm{
+  font:inherit;
+  font-size:12.5px;
+  font-weight:600;
+  padding:6px 11px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink-2);
+  cursor:pointer;
+}
+.btn-sm:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Cartes projet */
+.p{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-left:4px solid var(--cad-bar);
+  border-radius:var(--radius);
+  padding:20px 22px;
+  margin:0 0 14px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:72px;
+  transition:border-color .2s;
+}
+.p.fini{border-left-color:var(--ok-bar)}
+.p.encours{border-left-color:var(--enc-bar)}
+/* Mise en évidence brève quand on saute vers un projet depuis un lien */
+.p.flash{box-shadow:0 0 0 3px var(--accent-soft, rgba(67,56,202,.25))}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+.p header{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:8px;
+}
+.p h3{
+  font-size:20px;
+  margin:0;
+  letter-spacing:-.018em;
+  color:var(--ink);
+}
+.p-head-right{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.tag{
+  font-size:10.5px;
+  text-transform:uppercase;
+  letter-spacing:.09em;
+  padding:3px 10px;
+  border-radius:99px;
+  border:1px solid;
+  font-weight:700;
+  white-space:nowrap;
+}
+.tag.fini{color:var(--ok);border-color:var(--ok-bd);background:var(--ok-bg)}
+.tag.encours{color:var(--enc);border-color:var(--enc-bd);background:var(--enc-bg)}
+.tag.cadre{color:var(--cad);border-color:var(--cad-bd);background:var(--cad-bg)}
+.p-photo{
+  margin:2px 0 14px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  overflow:hidden;
+  background:var(--surface-alt);
+}
+.p-photo img{
+  display:block;
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  object-position:center;
+  transition:transform .35s ease;
+}
+.p:hover .p-photo img{transform:scale(1.03)}
+.idee{margin:0 0 14px;font-size:14.8px;color:var(--ink-2)}
+/* Alerte « manette du vélo » — lue dans alerte-manette.json */
+.alerte-manette{
+  border-radius:10px;padding:10px 13px;margin:0 0 13px;font-size:13.8px;line-height:1.5;
+  border:1px solid var(--line);background:var(--surface-alt);color:var(--ink-2);
+}
+.alerte-manette b{color:var(--ink)}
+.alerte-manette .am-detail{display:block;font-size:12.6px;color:var(--dim);margin-top:2px}
+.alerte-manette.rupture{background:var(--enc-bg);border-color:var(--enc-bd);color:#6b5514}
+.alerte-manette.rupture b{color:var(--enc)}
+.alerte-manette.ok{background:var(--ok-bg);border-color:var(--ok-bd);color:#14532d}
+.alerte-manette.ok b{color:var(--ok)}
+.alerte-manette.ok{font-weight:650}
+.alerte-manette.inconnu{border-style:dashed}
+.alerte-manette a{color:inherit}
+
+.jauge{
+  height:9px;
+  background:#e5e9f5;
+  border-radius:99px;
+  overflow:hidden;
+  margin:0 0 6px;
+}
+.jauge i{display:block;height:100%;border-radius:99px;transition:width .3s ease}
+.compte{
+  margin:0 0 14px;
+  font-size:13px;
+  color:var(--dim);
+  font-variant-numeric:tabular-nums;
+}
+.compte b{color:var(--ink)}
+
+.lab{
+  display:block;
+  font-size:10.5px;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--dim);
+  font-weight:700;
+  margin-bottom:4px;
+}
+.fin{
+  background:var(--ok-bg);
+  border:1px solid var(--ok-bd);
+  border-radius:10px;
+  padding:11px 14px;
+  margin:0 0 9px;
+}
+.fin .lab{color:var(--ok)}
+.fin p{margin:0;font-weight:600;color:#14442c;font-size:14.7px;line-height:1.52}
+.prox{
+  background:var(--blue-bg);
+  border:1px solid var(--blue-bd);
+  border-radius:10px;
+  padding:11px 14px;
+  margin:0 0 12px;
+}
+.prox .lab{color:var(--blue)}
+.prox p{margin:0;font-weight:600;color:#173f68;font-size:14.7px;line-height:1.5}
+.prox.done{background:var(--ok-bg);border-color:var(--ok-bd)}
+.prox.done .lab{color:var(--ok)}
+.prox.done p{color:#174b32}
+.decision-note{
+  margin:0 0 12px;
+  padding:9px 13px;
+  border-left:3px solid var(--line);
+  background:var(--surface-alt);
+  border-radius:0 8px 8px 0;
+  font-size:13.4px;
+  color:var(--ink-2);
+}
+.decision-note b{color:var(--ink)}
+
+/* Étapes interactives */
+.p details{margin-top:4px}
+.p summary{
+  cursor:pointer;
+  font-size:13.8px;
+  font-weight:600;
+  color:var(--accent);
+  padding:6px 0;
+  user-select:none;
+  list-style:none;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.p summary::-webkit-details-marker{display:none}
+.p summary::before{content:"▸";font-size:13px;transition:transform .15s}
+.p details[open] summary::before{transform:rotate(90deg)}
+.p summary:hover{text-decoration:underline}
+
+ul.etapes{list-style:none;margin:8px 0 0;padding:0;font-size:14.3px}
+ul.etapes li{
+  display:flex;
+  gap:10px;
+  padding:7px 4px;
+  border-bottom:1px solid var(--line-soft);
+  align-items:flex-start;
+}
+ul.etapes li:last-child{border-bottom:0}
+ul.etapes label{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  cursor:pointer;
+  flex:1 1 auto;
+}
+ul.etapes input[type="checkbox"]{
+  appearance:none;
+  -webkit-appearance:none;
+  flex:0 0 18px;
+  width:18px;
+  height:18px;
+  margin-top:2px;
+  border-radius:5px;
+  border:1.5px solid #c6ccdf;
+  background:#fff;
+  cursor:pointer;
+  position:relative;
+  transition:background .14s,border-color .14s;
+}
+ul.etapes input[type="checkbox"]:hover{border-color:var(--accent)}
+ul.etapes input[type="checkbox"]:checked{
+  background:var(--ok-bar);
+  border-color:var(--ok-bar);
+}
+ul.etapes input[type="checkbox"]:checked::after{
+  content:"";
+  position:absolute;
+  left:5px;
+  top:1.5px;
+  width:4.5px;
+  height:9px;
+  border:solid #fff;
+  border-width:0 2px 2px 0;
+  transform:rotate(42deg);
+}
+ul.etapes li.oui .et-txt{color:var(--dim);text-decoration:line-through;text-decoration-color:#c2c8da}
+ul.etapes li.non .et-txt{color:var(--ink)}
+.del-btn{
+  background:none;
+  border:0;
+  color:var(--dim);
+  cursor:pointer;
+  font-size:15px;
+  line-height:1;
+  padding:2px 6px;
+  border-radius:6px;
+  opacity:.65;
+}
+.del-btn:hover{background:var(--rien-bg);color:var(--rien);opacity:1}
+
+.add-step{
+  display:flex;
+  gap:8px;
+  margin-top:11px;
+  padding-top:10px;
+  border-top:1px dashed var(--line);
+}
+.add-step input{
+  flex:1 1 auto;
+  font:inherit;
+  font-size:13.8px;
+  padding:8px 11px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--bg);
+  color:var(--ink);
+}
+.add-step input:focus{outline:none;border-color:var(--accent);background:#fff}
+.add-step button{
+  font:inherit;
+  font-size:13px;
+  font-weight:600;
+  padding:8px 13px;
+  border-radius:8px;
+  border:1px solid var(--accent-bd);
+  background:var(--accent-bg);
+  color:var(--accent);
+  cursor:pointer;
+  white-space:nowrap;
+}
+.add-step button:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* Veille */
+.veille-box{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:4px 18px;
+  box-shadow:var(--shadow);
+}
+#veille .v{
+  padding:12px 0;
+  border-bottom:1px solid var(--line-soft);
+  font-size:14.2px;
+}
+#veille .v:last-child{border-bottom:0}
+#veille .vt{font-weight:650;font-size:14.8px;margin-bottom:3px;color:var(--ink)}
+#veille .vs{font-size:13.7px;color:var(--ink-2);line-height:1.56}
+#veille .badge{
+  display:inline-block;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  padding:2px 8px;
+  border-radius:99px;
+  font-weight:700;
+  margin-left:8px;
+  vertical-align:1px;
+}
+#veille .badge.ok{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-bd)}
+#veille .badge.rien{background:var(--rien-bg);color:var(--rien);border:1px solid var(--rien-bd)}
+
+/* Condensé */
+.cond-card{
+  background:#312e81;
+  color:#eef2ff;
+  border-radius:var(--radius);
+  padding:22px 24px;
+  box-shadow:var(--shadow);
+}
+ol.cond{margin:0;padding-left:22px;font-size:14.8px}
+ol.cond li{margin-bottom:9px;line-height:1.6}
+ol.cond li:last-child{margin-bottom:0}
+ol.cond b{color:#fff;font-weight:750}
+
+/* Journal récent */
+.journal{display:grid;gap:10px}
+.j-item{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-left:3.5px solid var(--ok-bar);
+  border-radius:0 11px 11px 0;
+  padding:13px 16px;
+  font-size:14.2px;
+  color:var(--ink-2);
+}
+.j-item b{color:var(--ink)}
+.j-item .j-date{
+  display:inline-block;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.09em;
+  font-weight:700;
+  color:var(--ok);
+  margin-bottom:3px;
+}
+
+/* Recherche rapide */
+.search-box{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:16px 18px;
+  box-shadow:var(--shadow);
+}
+#q{
+  width:100%;
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px 15px;
+  font-size:15.2px;
+  color:var(--ink);
+  font-family:inherit;
+}
+#q:focus{
+  outline:none;
+  border-color:var(--accent);
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(67,56,202,.12);
+}
+#res .r{
+  border-bottom:1px solid var(--line-soft);
+  padding:11px 4px;
+  font-size:14.2px;
+  line-height:1.55;
+  display:block;
+  text-decoration:none;
+  color:var(--ink-2);
+  border-radius:8px;
+}
+#res .r:hover{background:var(--surface-alt)}
+#res .r:last-child{border-bottom:0}
+#res .rs{
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--accent);
+  font-weight:700;
+  margin-bottom:2px;
+}
+#res mark{background:#ffe9a8;color:#000;padding:0 2px;border-radius:2px}
+.vide{padding:12px 0 2px;color:var(--dim);font-size:13.8px;margin:0}
+
+/* Aide */
+.aide{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:4px 18px;
+  box-shadow:var(--shadow);
+}
+.aide details{border-bottom:1px solid var(--line-soft);padding:0}
+.aide details:last-child{border-bottom:0}
+.aide summary{
+  cursor:pointer;
+  padding:12px 0 12px 22px;
+  font-size:14.8px;
+  font-weight:600;
+  color:var(--ink);
+  position:relative;
+  list-style:none;
+  user-select:none;
+}
+.aide summary::-webkit-details-marker{display:none}
+.aide summary::before{
+  content:"+";
+  position:absolute;
+  left:2px;
+  top:10px;
+  color:var(--accent);
+  font-weight:700;
+  font-size:17px;
+  line-height:1.2;
+}
+.aide details[open] summary::before{content:"−"}
+.aide summary:hover{color:var(--accent)}
+.aide details p{margin:0 0 12px 22px;font-size:14.3px;color:var(--ink-2);line-height:1.62;max-width:65ch}
+
+/* Pied de page */
+footer{
+  margin-top:44px;
+  padding-top:18px;
+  border-top:1px solid var(--line);
+  font-size:13px;
+  color:var(--dim);
+  line-height:1.7;
+}
+footer b{color:var(--ink-2)}
+
+/* Barre flottante si modifications locales */
+.savebar{
+  position:fixed;
+  left:50%;
+  bottom:16px;
+  transform:translateX(-50%);
+  z-index:50;
+  background:#1e1b4b;
+  color:#f3f4f6;
+  border-radius:12px;
+  padding:10px 14px;
+  display:none;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  box-shadow:0 12px 30px rgba(0,0,0,.22);
+  max-width:calc(100vw - 24px);
+  font-size:13px;
+}
+.savebar.on{display:flex}
+.savebar .dot-save{width:8px;height:8px;border-radius:50%;background:#a5b4fc;flex:0 0 auto}
+.savebar button{
+  font:inherit;
+  font-size:12.5px;
+  font-weight:600;
+  padding:6px 11px;
+  border-radius:7px;
+  border:1px solid rgba(255,255,255,.2);
+  background:transparent;
+  color:#fff;
+  cursor:pointer;
+}
+.savebar button.prim{background:#6366f1;border-color:#6366f1;color:#eef2ff}
+.savebar button:hover{filter:brightness(1.1)}
+
+/* Modales */
+.modal-bg{
+  position:fixed;
+  inset:0;
+  z-index:80;
+  background:rgba(21,23,31,.52);
+  backdrop-filter:blur(3px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.modal-bg.on{display:flex}
+.modal{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  max-width:520px;
+  width:100%;
+  padding:22px 24px;
+  box-shadow:0 24px 60px rgba(0,0,0,.25);
+  max-height:90vh;
+  overflow:auto;
+}
+.modal h3{margin:0 0 6px;font-size:19px;letter-spacing:-.015em;color:var(--ink)}
+.modal .m-sub{margin:0 0 16px;font-size:13.8px;color:var(--dim)}
+.modal label.fld{
+  display:block;
+  font-size:11.5px;
+  text-transform:uppercase;
+  letter-spacing:.09em;
+  color:var(--dim);
+  font-weight:700;
+  margin:12px 0 5px;
+}
+.modal input[type="text"],
+.modal textarea,
+.modal select{
+  width:100%;
+  font:inherit;
+  font-size:14.2px;
+  padding:9px 12px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:var(--bg);
+  color:var(--ink);
+}
+.modal textarea{min-height:76px;resize:vertical}
+.modal input:focus,.modal textarea:focus,.modal select:focus{outline:none;border-color:var(--accent);background:#fff}
+.m-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+  margin-top:18px;
+  flex-wrap:wrap;
+}
+.m-grid{display:grid;gap:10px}
+.m-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--bg);
+}
+.m-row strong{display:block;font-size:14.2px;color:var(--ink)}
+.m-row span{display:block;font-size:12.6px;color:var(--dim)}
+.toast{
+  position:fixed;
+  right:18px;
+  bottom:74px;
+  z-index:90;
+  background:#312e81;
+  color:#fff;
+  padding:10px 15px;
+  border-radius:10px;
+  font-size:13.5px;
+  font-weight:600;
+  box-shadow:0 8px 24px rgba(0,0,0,.2);
+  opacity:0;
+  transform:translateY(8px);
+  pointer-events:none;
+  transition:opacity .2s,transform .2s;
+}
+.toast.on{opacity:1;transform:none}
+
+/* Boutons de la barre (Corriger, Imprimer, Sauvegarder) */
+.btn-corriger{
+  font:inherit;
+  font-size:14px;
+  font-weight:800;
+  padding:9px 16px;
+  border-radius:10px;
+  border:1.5px solid var(--accent);
+  background:var(--accent-bg);
+  color:var(--accent);
+  cursor:pointer;
+  min-height:40px;
+}
+.btn-corriger:hover{background:var(--accent);color:#fff}
+.btn-arena{
+  font:inherit;
+  font-size:14px;
+  font-weight:800;
+  padding:9px 16px;
+  border-radius:10px;
+  border:1.5px solid #7c3aed;
+  background:#ede9fe;
+  color:#6d28d9;
+  cursor:pointer;
+  min-height:40px;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  text-decoration:none;
+}
+.btn-arena:hover{background:#7c3aed;color:#fff}
+.arena-hint{margin:-6px 0 14px;font-size:12px;color:var(--dim)}
+.arena-hint a{color:#6d28d9;text-decoration:none;font-weight:700}
+.arena-hint a:hover{text-decoration:underline}
+.arena-box{
+  background:#f5f3ff;border:1.5px solid #ddd6fe;border-left:4px solid #7c3aed;
+  border-radius:12px;padding:10px 14px;margin:-4px 0 16px;font-size:12.5px;color:#5b21b6;
+  display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+}
+.arena-box b{color:#4c1d95}
+.arena-prompt{
+  flex:1 1 320px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;
+  background:#fff;border:1px solid #ddd6fe;border-radius:8px;padding:7px 10px;color:#3b0764;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.arena-copy{
+  font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;
+  padding:8px 14px;border-radius:9px;border:1.5px solid #7c3aed;background:#7c3aed;color:#fff;flex:0 0 auto;
+}
+.arena-copy:hover{filter:brightness(1.08)}
+.arena-copy.copied{background:#16a34a;border-color:#15803d}
+.arena-link{color:#6d28d9;text-decoration:none;font-weight:800}
+.arena-link:hover{text-decoration:underline}
+.btn-github{
+  font:inherit;
+  font-size:14px;
+  font-weight:800;
+  padding:9px 16px;
+  border-radius:10px;
+  border:1.5px solid #166534;
+  background:#16a34a;
+  color:#fff;
+  cursor:pointer;
+  min-height:40px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.btn-github:hover{filter:brightness(1.07)}
+.btn-github:disabled{opacity:.6;cursor:wait}
+.btn-github.big{
+  font-size:17px;
+  padding:14px 22px;
+  min-height:56px;
+  border-radius:14px;
+  width:100%;
+  justify-content:center;
+}
+.pending-dot{
+  width:10px;height:10px;border-radius:50%;background:#fbbf24;flex:0 0 auto;
+  box-shadow:0 0 0 3px rgba(251,191,36,.25);
+}
+.pending-dot.ok{background:#86efac;box-shadow:0 0 0 3px rgba(134,239,172,.25)}
+.pending-dot.none{background:#d1d5db;box-shadow:none}
+.gh-bar{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:14px 16px;
+  margin:0 0 18px;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.gh-status{
+  display:flex;align-items:center;gap:9px;
+  font-size:13.5px;color:var(--ink-2);flex-wrap:wrap;
+}
+.gh-status b{color:var(--ink)}
+.gh-status .gh-hint{font-size:12.5px;color:var(--dim)}
+.gh-status .gh-last{font-size:12px;color:var(--dim)}
+.gh-setup-link{
+  background:none;border:0;color:var(--accent);font:inherit;font-size:12.5px;font-weight:700;
+  cursor:pointer;padding:2px 4px;text-decoration:underline;
+}
+
+/* Écran Corriger — gros pavés */
+.corriger-overlay{
+  position:fixed;inset:0;z-index:70;
+  background:rgba(21,23,31,.55);
+  backdrop-filter:blur(3px);
+  display:none;
+  align-items:flex-start;justify-content:center;
+  padding:16px;
+  overflow:auto;
+}
+.corriger-overlay.on{display:flex}
+.corriger-panel{
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:18px;
+  max-width:760px;width:100%;
+  padding:20px 20px 26px;
+  box-shadow:0 24px 60px rgba(0,0,0,.28);
+  margin:12px 0 40px;
+}
+.corriger-head{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+  margin-bottom:6px;
+}
+.corriger-head h3{margin:0;font-size:24px;letter-spacing:-.02em;color:var(--ink)}
+.corriger-head p{margin:4px 0 0;font-size:13.5px;color:var(--dim)}
+.btn-close-big{
+  font:inherit;font-size:15px;font-weight:800;
+  width:44px;height:44px;border-radius:12px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  cursor:pointer;flex:0 0 auto;
+}
+.btn-close-big:hover{border-color:var(--accent);color:var(--accent)}
+.tile-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;
+}
+.tile{
+  font:inherit;text-align:left;cursor:pointer;
+  background:var(--surface);border:1.5px solid var(--line);
+  border-radius:16px;padding:18px 18px 16px;min-height:104px;
+  display:flex;flex-direction:column;gap:6px;
+  transition:border-color .15s,transform .1s,box-shadow .15s;
+}
+.tile:hover{border-color:var(--accent);box-shadow:0 6px 20px rgba(67,56,202,.12);transform:translateY(-1px)}
+.tile .tile-ico{font-size:26px;line-height:1}
+.tile .tile-t{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.tile .tile-s{font-size:13px;color:var(--dim);line-height:1.5}
+.tile-list{display:grid;gap:10px;margin-top:14px}
+.tile-row{
+  font:inherit;text-align:left;cursor:pointer;width:100%;
+  background:var(--surface);border:1.5px solid var(--line);
+  border-radius:14px;padding:15px 16px;min-height:64px;
+  display:flex;align-items:center;gap:12px;
+  transition:border-color .15s,background .15s;
+}
+.tile-row:hover{border-color:var(--accent);background:#fff}
+.tile-row .tr-main{flex:1 1 auto;min-width:0}
+.tile-row .tr-t{font-size:16px;font-weight:750;color:var(--ink);display:block}
+.tile-row .tr-s{font-size:12.8px;color:var(--dim);display:block;margin-top:2px}
+.tile-row .tr-arrow{font-size:20px;color:var(--accent);font-weight:800;flex:0 0 auto}
+.btn-back{
+  font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+  background:none;border:0;color:var(--accent);padding:6px 2px;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.corriger-form{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:16px 18px;margin-top:12px;
+}
+.corriger-form label.fld{
+  display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;
+  color:var(--dim);font-weight:700;margin:14px 0 5px;
+}
+.corriger-form label.fld:first-of-type{margin-top:0}
+.corriger-form input[type="text"],.corriger-form textarea,.corriger-form select{
+  width:100%;font:inherit;font-size:15px;padding:11px 13px;
+  border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);
+}
+.corriger-form textarea{min-height:84px;resize:vertical}
+.corriger-form input:focus,.corriger-form textarea:focus,.corriger-form select:focus{outline:none;border-color:var(--accent);background:#fff}
+.step-edit-row{
+  display:flex;gap:8px;align-items:center;
+  padding:10px 0;border-bottom:1px solid var(--line-soft);
+}
+.step-edit-row:last-of-type{border-bottom:0}
+.step-edit-row input[type="text"]{
+  flex:1 1 auto;font:inherit;font-size:14.5px;padding:9px 11px;
+  border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);min-width:0;
+}
+.step-edit-row input[type="checkbox"]{width:22px;height:22px;flex:0 0 auto;accent-color:var(--ok-bar);cursor:pointer}
+.mini-btn{
+  font:inherit;font-size:13px;font-weight:700;cursor:pointer;
+  padding:8px 10px;border-radius:9px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);flex:0 0 auto;min-width:38px;min-height:38px;
+}
+.mini-btn:hover{border-color:var(--accent);color:var(--accent)}
+.mini-btn.danger:hover{border-color:var(--rien);color:var(--rien);background:var(--rien-bg)}
+.btn-danger{
+  font:inherit;font-size:14px;font-weight:700;cursor:pointer;
+  padding:11px 16px;border-radius:10px;border:1.5px solid var(--rien-bd);
+  background:var(--rien-bg);color:var(--rien);
+}
+.btn-danger:hover{background:var(--rien);color:#fff;border-color:var(--rien)}
+.btn-save-big{
+  font:inherit;font-size:15px;font-weight:800;cursor:pointer;
+  padding:12px 20px;border-radius:11px;border:1.5px solid var(--accent);
+  background:var(--accent);color:#fff;min-height:48px;
+}
+.btn-save-big:hover{filter:brightness(1.07)}
+.corriger-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.corriger-actions .spacer{flex:1 1 auto}
+.gh-steps{margin:10px 0 0;padding-left:20px;font-size:14px;color:var(--ink-2);line-height:1.65}
+.gh-steps li{margin-bottom:6px}
+.gh-steps code{background:var(--surface-alt);padding:1px 6px;border-radius:6px;font-size:12.5px}
+.gh-msg{font-size:13.5px;padding:10px 13px;border-radius:10px;margin-top:12px;display:none;line-height:1.55}
+.gh-msg.on{display:block}
+.gh-msg.err{background:var(--rien-bg);border:1px solid var(--rien-bd);color:#7c2d12}
+.gh-msg.ok{background:var(--ok-bg);border:1px solid var(--ok-bd);color:#14532d}
+.gh-msg.info{background:var(--blue-bg);border:1px solid var(--blue-bd);color:#173f68}
+.token-row{display:flex;gap:8px;margin-top:6px}
+.token-row input{flex:1 1 auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.token-row button{flex:0 0 auto}
+
+.c-subtitle{font-size:18px;font-weight:800;letter-spacing:-.01em;color:var(--ink);margin:18px 2px 4px}
+.c-count{color:var(--dim);font-weight:650;font-size:15px}
+@media (max-width:740px){
+  .resume{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .resume .kpi:last-child{grid-column:1/-1}
+  .b{grid-template-columns:1fr 78px 46px 42px;gap:8px;font-size:13.4px}
+  .tile-grid{grid-template-columns:1fr}
+  .gh-bar{padding:12px}
+  .token-row{flex-direction:column}
+}
+@media (max-width:560px){
+  /* Sur téléphone, la barre du haut tenait plus de la moitié de l'écran.
+     Deux rangées qui défilent latéralement : la marque et les actions,
+     puis les liens. Rien ne disparaît, on glisse du doigt. */
+  .topbar-in{padding:8px 12px;gap:8px;row-gap:6px;flex-wrap:wrap}
+  .brand{font-size:14px;margin-right:0}
+  .brand .brand-txt{display:none}
+  .navlinks{
+    order:3;flex:1 0 100%;flex-wrap:nowrap;gap:2px;overflow-x:auto;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px
+  }
+  .navlinks::-webkit-scrollbar{display:none}
+  .navlinks a{white-space:nowrap}
+  .top-actions{
+    order:2;margin-left:auto;flex-wrap:nowrap;gap:6px;overflow-x:auto;
+    scrollbar-width:none;max-width:100%
+  }
+  .top-actions::-webkit-scrollbar{display:none}
+  .top-actions .btn-top,.top-actions .btn-github,.top-actions .btn-arena{white-space:nowrap}
+  .envel{padding:20px 14px 96px}
+  .banniere{height:150px}
+  .p-photo img{height:140px}
+  .p{padding:16px}
+  .focus-row{grid-template-columns:1fr}
+  .focus-go{justify-self:start}
+  /* La barre mobile est plus haute : on décale les ancres d'autant. */
+  h2.sect{scroll-margin-top:112px}
+  .p{scroll-margin-top:116px}
+}
+@media print{
+  .topbar,.toolbar,.add-step,.del-btn,.savebar,.modal-bg,.toast,#section-cherche,.search-box,.gh-bar,.corriger-overlay,.arena-box,.banniere,.p-photo{display:none!important}
+  body{background:#fff;color:#000}
+  .envel{max-width:none;padding:0}
+  .p,.kpi,.focus-card,.overview,.veille-box,.aide,.cond-card{box-shadow:none;break-inside:avoid}
+  .cond-card{background:#f3f7f6;color:#111;border:1px solid #bbb}
+  .cond-card b{color:#000}
+  details{display:block}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigation principale">
+  <div class="topbar-in">
+    <a class="brand" href="#haut" title="Tableau de bord — retour en haut"><span class="brand-dot" aria-hidden="true"></span><span class="brand-txt">Tableau de bord</span></a>
+    <div class="navlinks">
+      <a href="#focus">Où ça en est</a>
+      <a href="#apercu">Vue d'ensemble</a>
+      <a href="#projets">Projets</a>
+      <a href="#section-veille">Veille</a>
+      <a href="#condense">Condensé</a>
+      <a href="#section-cherche">Chercher</a>
+      <a class="accueil-lien" href="accueil.html" title="Revenir à la page de présentation">← Accueil</a>
+      <a href="#aide">Aide</a>
+    </div>
+    <div class="top-actions">
+      <button class="btn-top" type="button" id="btn-top-add-proj" title="Créer un nouveau projet">+ Projet</button>
+      <button class="btn-corriger" type="button" id="btn-corriger" title="Corriger projets, étapes et veille — ou le demander à votre assistant, qui le fera pour vous">✎ Corriger</button>
+      <button class="btn-top" type="button" id="btn-print" title="Imprimer ou enregistrer en PDF">Imprimer</button>
+      <button class="btn-top primary" type="button" id="btn-data">Sauvegarder</button>
+    </div>
+  </div>
+</nav>
+
+<div class="envel" id="haut">
+
+  <h1>Tableau de bord</h1>
+  <p class="date">État au <b>19 novembre 2026</b> · mis à jour à la main · fonctionne en ligne et hors ligne, sans compte ni suivi</p>
+  <p class="chapo">Six projets suivis au même endroit. Pour chacun : où il en est, <b>ce qui le terminera</b>, et l'étape qui débloque la suite. <b>Le tableau suit, il ne commande pas</b> — une étape cochée, c'est une trace, pas une dette. Rien ne se périme ici.</p>
+  <div class="resume" id="kpi-grid" aria-label="Chiffres clés"></div>
+
+  <div class="chantier">
+    <b class="eyebrow">À quoi ça sert</b>
+    <p>Ce tableau ne remplit rien à votre place et ne réclame rien. Il garde la trace : où en était chaque projet, ce qui a été essayé, <b>y compris ce qui n'a rien donné</b>. Vous y revenez quand vous voulez — il n'aura pas bougé, et il n'aura rien oublié.</p>
+    <p class="v">Version du 19 novembre 2026.</p>
+  </div>
+
+  <h2 class="sect" id="focus">Où ça en est <small>l'étape qui débloque la suite, projet par projet</small></h2>
+  <div id="focus-zone"></div>
+
+
+  <h2 class="sect" id="apercu">D'un coup d'œil <small>cliquez un projet pour y aller</small></h2>
+  <div class="overview" id="overview-bars"></div>
+
+  <h2 class="sect" id="projets">Projet par projet <small>les étapes sont une trace, pas une obligation</small></h2>
+  <div class="toolbar">
+    <div class="pills" role="tablist" aria-label="Filtrer les projets">
+      <button class="pill active" type="button" data-filter="all">Tous <span id="cnt-all"></span></button>
+      <button class="pill" type="button" data-filter="open">À poursuivre <span id="cnt-open"></span></button>
+      <button class="pill" type="button" data-filter="done">Terminés <span id="cnt-done"></span></button>
+    </div>
+    <div class="tool-right">
+      <button class="btn-sm" type="button" id="btn-toggle-all">Tout déplier</button>
+      <button class="btn-sm" type="button" id="btn-add-proj">+ Nouveau projet</button>
+    </div>
+  </div>
+  <div id="projects-list"></div>
+
+  <h2 class="sect" id="section-veille">La veille — <span id="veille-count">15</span> recherches, dont celles qui n'ont rien donné</h2>
+  <div class="toolbar">
+    <div class="pills" role="tablist" aria-label="Filtrer la veille">
+      <button class="pill active" type="button" data-vfilter="all">Toutes <span id="vcnt-all"></span></button>
+      <button class="pill" type="button" data-vfilter="ok">Retenues <span id="vcnt-ok"></span></button>
+      <button class="pill" type="button" data-vfilter="rien">Sans résultat <span id="vcnt-rien"></span></button>
+    </div>
+    <div class="tool-right">
+      <button class="btn-sm" type="button" id="btn-add-veille">+ Ajouter une recherche</button>
+    </div>
+  </div>
+  <div class="veille-box">
+    <div id="veille"></div>
+  </div>
+
+  <h2 class="sect" id="condense">Le condensé — huit lignes</h2>
+  <div class="cond-card">
+    <ol class="cond" id="condense-list"></ol>
+  </div>
+
+  <h2 class="sect" id="journal">Dernières avancées</h2>
+  <div class="journal">
+    <div class="j-item">
+      <span class="j-date">16 novembre 2026</span><br>
+      <b>Tableau de bord mis en place et synchronisé.</b> L'avancement passe à <b>22 / 31 étapes (71 %)</b> avec 2 projets terminés, les cases sont désormais cochables en direct avec sauvegarde locale et export JSON, et les anciens doublons ont été retirés du dépôt.
+    </div>
+    <div class="j-item">
+      <span class="j-date">15 novembre 2026 · 16 h 00</span><br>
+      <b>Projet « Les sites » terminé (9 / 9 étapes).</b> Les deux autres adresses en ligne ont été vérifiées et répondent avec leur contenu complet ; le poste de travail a été reconstruit sur des liens réels vérifiés un par un.
+    </div>
+    <div class="j-item">
+      <span class="j-date">15 novembre 2026 · 15 h 45</span><br>
+      <b>Page publique en ligne.</b> L'ancienne page « Veille » et les deux notes arrêtées ont été remplacées sur <code>tableau_de_bord</code>.
+    </div>
+  </div>
+
+  <h2 class="sect" id="section-cherche">Chercher vite <small>dans toute la page, sans réseau</small></h2>
+  <div class="search-box">
+    <input id="q" type="search" placeholder="galet · NRC · manette · veille · Android · OpenAlex…" autocomplete="off" aria-label="Chercher dans le tableau de bord">
+    <div id="res"><p class="vide">Deux ou trois lettres suffisent. La recherche se fait uniquement dans cette page — aucune donnée n'est envoyée.</p></div>
+  </div>
+
+  <h2 class="sect" id="aide">Aide — comment lire et utiliser cette page</h2>
+  <div class="aide">
+    <details>
+      <summary>Qu'est-ce que ce tableau de bord ?</summary>
+      <p>C'est l'état réel de vos projets, à une date donnée, réuni dans une seule page légère. Il sert à savoir où l'on en est — et à retrouver, quand on y revient après trois semaines, ce qui restait à faire. Sans abonnement ni service externe.</p>
+    </details>
+    <details id="aide-corriger">
+      <summary>À quoi sert « Corriger », alors que je peux simplement le dire ?</summary>
+      <p>Les deux marchent, et rien ne vous oblige à choisir. <b>Le bouton sert à corriger sur-le-champ</b> : renommer un projet, ajouter une étape, cocher une case, changer un critère de fin. Tout reste sur votre appareil.<br>
+      <b>Le dire à votre assistant marche aussi</b> — et c'est même le chemin le plus simple : vous racontez (« le vélo : la manette est commandée »), il met à jour et publie. Le bouton n'est pas un devoir de plus ; c'est juste ce qui reste disponible quand personne ne peut le faire pour vous.</p>
+    </details>
+    <details>
+      <summary>Et si je ne coche jamais rien ?</summary>
+      <p><b>Il ne se passe rien de grave.</b> Le tableau reste vrai à la date de sa dernière mise à jour, et il ne vous rappellera jamais à l'ordre. Les coches servent à la personne qui veut garder le fil, pas à remplir un formulaire. Un tableau qu'on doit nourrir devient une corvée — celui-ci est fait pour être consulté, pas entretenu.</p>
+    </details>
+    <details>
+      <summary>Mes cases cochées sont-elles enregistrées ?</summary>
+      <p>Oui, et <b>seulement si vous le faites</b> : l'état est mémorisé <b>dans votre navigateur sur cet appareil</b> (aucun serveur ne reçoit vos données). <b>Ne rien cocher ne casse rien</b> : le tableau reste vrai à sa date. Et si vous préférez ne jamais cocher, dites-le simplement à votre assistant — il tiendra le tableau à jour à votre place.</p>
+    </details>
+    <details>
+      <summary>Que veut dire « il sera fini quand » ?</summary>
+      <p>C'est la phrase qui définit la fin d'un projet. Sans elle, un projet ne peut pas se terminer — il peut seulement s'arrêter un jour. Chaque phrase est écrite pour être <b>vérifiable</b> : on doit pouvoir répondre « oui » ou « non », pas « à peu près ».</p>
+    </details>
+    <details>
+      <summary>Que veut dire « la prochaine étape » ?</summary>
+      <p>C'est la première étape qui n'est pas encore cochée — celle qui débloque la suite. <b>Ce n'est pas une injonction</b> : si vous préférez faire autrement, ou ne rien faire pendant un mois, le tableau ne vous en tiendra pas rigueur. Il indique le chemin, il ne fixe pas d'allure.</p>
+    </details>
+    <details>
+      <summary>Comment les pourcentages sont-ils calculés ?</summary>
+      <p>Simplement : le nombre d'étapes cochées divisé par le nombre total d'étapes. Une étape est faite ou ne l'est pas — il n'y a pas de « à moitié ».</p>
+      <p><b>C'est aussi la limite du calcul :</b> toutes les étapes ne se valent pas. Un projet à 90 % peut rester plus loin du but qu'un projet à 40 %.</p>
+    </details>
+    <details>
+      <summary>Que veulent dire les badges de la veille ?</summary>
+      <p><b>Retenu</b> : la recherche a apporté un élément utile. <b>Sans résultat</b> : elle n'a rien donné — et c'est gardé exprès. Une impasse notée est une impasse qu'on ne refait pas deux fois.</p>
+    </details>
+    <details>
+      <summary>Y a-t-il une version plus détaillée ?</summary>
+      <p>Oui, elle reste privée sur votre Google Drive : elle contient les dossiers de travail, les notes complètes et les fichiers qui n'ont pas à être publics. <b>Cette page-ci est la version nettoyée</b> — l'état des projets, sans la vie privée qui va avec.</p>
+    </details>
+  </div>
+
+  <footer>
+    <p><b>Ce que cette page dit, et ce qu'elle ne dit pas.</b> Elle compte des étapes cochées, elle ne mesure pas leur difficulté. Une étape faite est une étape faite — mais toutes ne se valent pas.</p>
+    <p><b>Confidentialité — vérifié le 16 novembre 2026.</b> Cette page n'a <b>aucun</b> script de mesure, pas de Google Analytics, pas de pixel, pas de cookie tiers, aucune police distante et aucune image externe. Aucun compte, aucun formulaire, aucune donnée envoyée. Si l'adresse du site est publique, l'hébergeur conserve de son côté des journaux techniques (adresse IP) auxquels je n'ai pas accès. En ouvrant ce fichier localement depuis votre ordinateur, aucun serveur n'est contacté.</p>
+    <p>Tableau de bord mis à jour le <b>19 novembre 2026</b> · page + <code>projets.json</code> · zéro dépendance extérieure.</p>
+    <p>Page d'accueil de présentation : <a href="accueil.html">accueil.html</a> · reprise le <b>19 novembre 2026</b>.<br>
+  </footer>
+</div>
+
+<!-- Barre flottante des modifications locales -->
+<div class="savebar" id="savebar" role="status" aria-live="polite">
+  <span class="dot-save" aria-hidden="true"></span>
+  <span>Modifié sur cet appareil — rien n'est publié</span>
+  <button type="button" class="prim" id="sb-export">Exporter (.json)</button>
+  <button type="button" id="sb-reset">Réinitialiser</button>
+</div>
+
+<!-- Modale Sauvegarde & Outils -->
+<div class="modal-bg" id="modal-data" role="dialog" aria-modal="true" aria-labelledby="md-title">
+  <div class="modal">
+    <h3 id="md-title">Sauvegarde et outils</h3>
+    <p class="m-sub">Tout reste sur votre appareil. Exportez un fichier JSON pour garder une copie ou transférer votre avancement vers un autre navigateur.</p>
+    <div class="m-grid">
+      <div class="m-row">
+        <div>
+          <strong>Exporter l'état actuel (.json)</strong>
+          <span>Télécharge une sauvegarde complète des projets, cases cochées et veille.</span>
+        </div>
+        <button class="btn-top primary" type="button" id="m-export">Exporter</button>
+      </div>
+      <div class="m-row">
+        <div>
+          <strong>Importer une sauvegarde (.json)</strong>
+          <span>Restaure un fichier précédemment exporté depuis ce tableau de bord.</span>
+        </div>
+        <button class="btn-top" type="button" id="m-import-btn">Importer</button>
+        <input type="file" id="m-import-file" accept=".json,application/json" style="display:none">
+      </div>
+      <div class="m-row">
+        <div>
+          <strong>Copier le résumé en texte</strong>
+          <span>Copie l'avancement et les prochaines étapes pour un mail ou une note.</span>
+        </div>
+        <button class="btn-top" type="button" id="m-copy">Copier</button>
+      </div>
+      <div class="m-row">
+        <div>
+          <strong>Revenir à la version de référence</strong>
+          <span>Annule les coches ou ajouts locaux sur cet appareil.</span>
+        </div>
+        <button class="btn-top" type="button" id="m-reset">Réinitialiser</button>
+      </div>
+    </div>
+    <div class="m-actions">
+      <button class="btn-top" type="button" data-close="modal-data">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modale Nouveau Projet -->
+<div class="modal-bg" id="modal-proj" role="dialog" aria-modal="true" aria-labelledby="mp-title">
+  <div class="modal">
+    <h3 id="mp-title">Ajouter un projet</h3>
+    <p class="m-sub">Définissez un critère de fin vérifiable et les premières étapes concrètes.</p>
+    <form id="form-proj">
+      <label class="fld" for="fp-nom">Nom du projet</label>
+      <input type="text" id="fp-nom" required placeholder="Ex. : Installer et tester l'accès à distance">
+      <label class="fld" for="fp-idee">L'idée (en une ou deux phrases)</label>
+      <textarea id="fp-idee" required placeholder="Ce que ce projet fait, simplement."></textarea>
+      <label class="fld" for="fp-fin">Il sera fini quand…</label>
+      <input type="text" id="fp-fin" required placeholder="Critère vérifiable par oui ou non.">
+      <label class="fld" for="fp-etapes">Les étapes (une par ligne)</label>
+      <textarea id="fp-etapes" required placeholder="Première étape&#10;Deuxième étape&#10;Troisième étape"></textarea>
+      <div class="m-actions">
+        <button class="btn-top" type="button" data-close="modal-proj">Annuler</button>
+        <button class="btn-top primary" type="submit">Ajouter le projet</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modale Nouvelle Veille -->
+<div class="modal-bg" id="modal-veille" role="dialog" aria-modal="true" aria-labelledby="mv-title">
+  <div class="modal">
+    <h3 id="mv-title">Ajouter une recherche à la veille</h3>
+    <p class="m-sub">Notez aussi les recherches qui n'ont rien donné : une impasse notée évite de la refaire.</p>
+    <form id="form-veille">
+      <label class="fld" for="fv-titre">Sujet cherché</label>
+      <input type="text" id="fv-titre" required placeholder="Ex. : Comparatif poignée effet Hall">
+      <label class="fld" for="fv-statut">Résultat</label>
+      <select id="fv-statut">
+        <option value="ok">Retenu (utile pour un projet)</option>
+        <option value="rien">Sans résultat (impasse / écarté)</option>
+      </select>
+      <label class="fld" for="fv-synth">Synthèse</label>
+      <textarea id="fv-synth" required placeholder="Ce qui a été trouvé, ou pourquoi c'est écarté."></textarea>
+      <div class="m-actions">
+        <button class="btn-top" type="button" data-close="modal-veille">Annuler</button>
+        <button class="btn-top primary" type="submit">Ajouter</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Écran Corriger — gros pavés cliquables -->
+<div class="corriger-overlay" id="corriger-overlay" role="dialog" aria-modal="true" aria-labelledby="corriger-title">
+  <div class="corriger-panel">
+    <div class="corriger-head">
+      <div>
+        <h3 id="corriger-title">✎ Corriger</h3>
+        <p>Choisissez une grande case, puis corrigez. Tout est enregistré sur cet appareil, et reporté sur le site à la prochaine mise à jour.</p>
+      </div>
+      <button class="btn-close-big" type="button" id="corriger-close" aria-label="Fermer Corriger">✕</button>
+    </div>
+    <div id="corriger-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  const STORAGE_KEY = 'tdb_projets_v20261116';
+  const GH_OWNER = 'franceinfo771-prog';
+  const GH_REPO = 'tableau_de_bord';
+  const GH_BRANCH = 'main';
+  const GH_FILE = 'projets.json';
+  const TOKEN_KEY = 'tdb_github_token';
+  const LAST_PUSH_KEY = 'tdb_github_last_push';
+
+  // Secours hors ligne : copie intégrée des données (utilisée si projets.json
+  // ne peut pas être chargé, ex. fichier ouvert en local sans serveur).
+  // La source normale est projets.json, chargé au démarrage.
+  const DEFAULT_DATA = {
+    version: '2026-11-19',
+    projets: [
+      {
+        id: 'notes',
+        nom: 'Notes de recherche',
+        idee: 'Une seule note de fond — cinq cas datés, sept questions laissées ouvertes — nourrie par une veille automatique des travaux universitaires, et révisable.',
+        fin: 'La note couvre les cinq cas, chaque affirmation porte sa source datée vérifiable, et les sept questions qui restent ouvertes sont dites ouvertes. — Relue à froid le 15 novembre : c\'est fait.',
+        ouvert: 'Décidé le 15 novembre : garder la note privée pour l\'instant (publiable plus tard si souhaité).',
+        etapes: [
+          { t: 'La note unique écrite — les trois notes fondues en une', ok: true },
+          { t: 'La version à lire (HTML) et la version texte pour le mail', ok: true },
+          { t: 'Relue à froid : les six sources revérifiées une par une', ok: true }
+        ]
+      },
+      {
+        id: 'sites',
+        nom: 'Les sites',
+        idee: 'Un site toujours en construction — jamais « fini ». Il montre où en sont les projets, il garde la trace des recherches menées — y compris celles qui n\'ont rien donné — et il laisse chercher vite.',
+        fin: 'Le site ne montre plus aucune note supprimée, il n\'est pas indexable, il dit « en construction », et il porte la veille, la recherche et le condensé. — Un site en construction n\'a pas de fin : il a des versions.',
+        ouvert: 'Abouti le 18 novembre 2026. Le site fait ce qu\'il devait faire : il montre où en sont les projets, il garde la trace des recherches — y compris celles qui n\'ont rien donné — et il laisse chercher vite. La veille reste datée d\'octobre : elle sera rafraîchie quand il y aura du nouveau, pas pour tenir un calendrier. Un site en construction n\'a pas de fin — il a des versions.',
+        etapes: [
+          { t: 'Retirer les deux notes mortes du site', ok: true },
+          { t: 'Refermer le site aux moteurs — robots.txt, noindex', ok: true },
+          { t: 'La page des projets, prête : 5 projets, un fichier', ok: true },
+          { t: 'Y ajouter la veille — y compris les recherches sans résultat', ok: true },
+          { t: 'Y ajouter la recherche accélérée', ok: true },
+          { t: 'Y ajouter le condensé — huit lignes, claires et concises', ok: true },
+          { t: 'Publier (tableau_de_bord/upload/main)', ok: true },
+          { t: 'Vérifier les deux autres adresses', ok: true },
+          { t: 'Le poste de travail — une page, un double-clic', ok: true },
+          { t: 'Projet abouti — bilan du 18 novembre 2026 : rien à ajouter, le site tient', ok: true }
+        ]
+      },
+      {
+        id: 'poche',
+        nom: 'Une application de poche',
+        idee: 'Une application Android qui contient tout un recueil — les voix, les noms, l\'ordre de la visite — et qui ne demande ni réseau ni compte.',
+        fin: 'L\'application est installée sur un téléphone réel, elle s\'ouvre sur son contenu, et le paquet existe à deux endroits.',
+        ouvert: '',
+        etapes: [
+          { t: 'Les enregistrements faits', ok: true },
+          { t: 'Le fichier unique assemblé', ok: true },
+          { t: 'L\'application construite, signée et vérifiée', ok: true },
+          { t: 'Le paquet déposé et sauvegardé en privé', ok: true },
+          { t: 'Installer l\'application sur un téléphone réel', ok: false },
+          { t: 'Une deuxième copie du paquet, ailleurs', ok: false }
+        ]
+      },
+      {
+        id: 'maquette',
+        nom: 'Maquette — une porte qui fait joli',
+        idee: 'Une porte couverte d\'absorbants pyramidaux, à l\'échelle, pour faire joli. Elle n\'a rien à démontrer : elle montre.',
+        fin: 'La maquette tient debout, on voit qu\'elle est couverte d\'absorbants, et une phrase d\'une ligne dit ce qu\'elle montre.',
+        ouvert: '',
+        etapes: [
+          { t: 'La photo de référence', ok: true },
+          { t: 'Une première épreuve montée', ok: true },
+          { t: 'Regarder l\'épreuve : ça tient ? ça se voit à un mètre ? ça se photographie ?', ok: false },
+          { t: 'La phrase d\'une ligne qui dit ce qu\'elle montre', ok: false }
+        ]
+      },
+      {
+        id: 'velo',
+        nom: 'Vélo électrique DIY',
+        idee: 'Motoriser un vélo blanc avec une roue de hoverboard en friction. La batterie et le chargeur seraient offerts — il reste la manette à acheter, puis à configurer sur une alimentation de laboratoire.',
+        fin: 'Le vélo parcourt 10 km sur route sèche, sans surchauffe du contrôleur, et le pneu arrière ne montre pas de méplat — et il freine.',
+        ouvert: 'Décidé le 15 novembre : galet récupéré de la roue — vérifier le pneu après chaque essai et rouler au sec.',
+        etapes: [
+          { t: 'Choix du vélo et du principe (friction arrière)', ok: true },
+          { t: 'Liste d\'achats chiffrée — deux options', ok: true },
+          { t: 'Règles de câblage ZS-X11H — dont les trois pièges', ok: true },
+          { t: 'Programme Arduino écrit et relu', ok: true },
+          { t: 'Acheter la manette — poignée effet Hall 5 fils : AdreaPocket 5F36POIGELTROT à 13,99 € (en rupture au relevé du 20/11 — attendre le retour ; le relevé se fait à la main)', ok: false },
+          { t: 'Batterie et chargeur : offerts — à récupérer et vérifier', ok: false },
+          { t: 'Manette testée sur l\'alimentation du labo, essai à vide', ok: false },
+          { t: 'Galet profilé et support mécanique', ok: false },
+          { t: 'Essai sur route sèche, 10 km', ok: false }
+        ]
+      },
+      {
+        id: 'ia-decouverte',
+        nom: 'Assistants en ligne',
+        idee: 'Découvrir les assistants IA en ligne — Claude, ChatGPT, Gemini — comprendre lequel sert à quoi, et garder celui qui rend vraiment service. L\'IA locale sur un modèle tournant à la maison a été abandonnée le 19 novembre : le PC de la maison est un vieux PC, il ne pourrait pas la faire tourner.',
+        fin: 'Un assistant en ligne retenu, utilisé régulièrement sur une tâche réelle du quotidien, et les autres laissés de côté — avec la raison de chaque choix notée.',
+        ouvert: '',
+        custom: true,
+        etapes: [
+          { t: 'Inventaire des machines — et verdict pour l\'IA locale : le PC de la maison est un vieux PC, il ne peut pas faire tourner un modèle', ok: true, custom: true },
+          { t: 'Choisir les outils à tester — les assistants en ligne : Claude, ChatGPT, Gemini', ok: true, custom: true },
+          { t: 'Les tester sur 2-3 tâches réelles du quotidien', ok: false, custom: true },
+          { t: 'Noter ce qui marche pour chacun — pas seulement le classement, aussi les ratés', ok: false, custom: true },
+          { t: 'Adopter celui qui sert vraiment, et laisser tomber les autres', ok: false, custom: true }
+        ]
+      }
+    ],
+    veille: [
+      { t: 'La manette : effet Hall ou potentiomètre ?', s: 'Prix relevés : 14,99 € à 17,75 € pour une poignée 3 fils. Le piège : certaines poignées à 3 fils sont des potentiomètres — contact frottant, dérive dans le temps. La fiche doit dire « effet Hall » ou « sans contact ».', abouti: true },
+      { t: 'Les travaux savants sur le sujet de la note', s: '7 requêtes OpenAlex · 57 408 travaux recensés · 93 liens de presse vus · 6 travaux retenus. Rapport de tri : un pour dix mille. Chercher « le sujet » ramène une araignée colombienne, parce que son descripteur s\'appelle Perafán.', abouti: true },
+      { t: 'Un chiffre de « 30 % de croyants » cité en secondaire', s: 'Une étude parue dans une revue est citée en source secondaire. Auteurs et date introuvables, texte non lisible. Le chiffre est mentionné dans la note, pas retenu. La question du nombre reste indécidable.', abouti: false },
+      { t: 'L\'effectif d\'une communauté discrète au XXᵉ siècle', s: 'Aucun recensement fiable n\'existe, et c\'est cohérent : une communauté discrète ne se compte pas. Recherche arrêtée après trois sources qui se recopient.', abouti: false },
+      { t: 'L\'occultation : 873 ou 874 ?', s: 'Les sources divergent sur le comput, et le calendrier lunaire rend la conversion approximative. Aucune ne tranche de façon vérifiable. La note laisse les deux dates.', abouti: false },
+      { t: 'Le lien entre une attente messianique et la violence', s: 'Recherche menée, puis écartée : les auteurs d\'une revue (2026) nient explicitement tout lien causal direct. La thèse est donc fausse, pas seulement invérifiable.', abouti: false },
+      { t: 'Les quatre références de la note, une par une', s: 'Trois DOI interrogés en direct (Crossref) : les trois répondent, titres et revues exacts. Deux ISBN confirmés (Open Library, éditeur) : Glinter 2024, Studemund-Halévy 2022. Une erreur trouvée : une page d\'écart, corrigée.', abouti: true },
+      { t: 'La presse sur le sujet', s: 'Times of Israel : accès refusé (403). Aucun article de presse n\'apportait de fait que les six travaux ne portent déjà. Écartée.', abouti: false },
+      { t: 'Les pages de type encyclopédie collaborative', s: 'Écartées volontairement : dates inventées, sources non traçables. Le test est simple — si la page ne dit pas d\'où elle tient son fait, le fait n\'existe pas.', abouti: false },
+      { t: 'La veille automatique — bulletins du 7 et du 8 novembre', s: '331 articles analysés, 12 retenus, fenêtre de 7 jours. Rien qui concerne les projets en cours : c\'est un flux généraliste, pas une veille ciblée.', abouti: true },
+      { t: 'Les gains d\'un vélo à friction', s: 'Rendement 60-80 % contre 85-92 % pour un moyeu. Pneu usé en 500-1 500 km contre 2 000-5 000. Perte de 20 à 40 % d\'autonomie. Convergent sur plusieurs sources techniques indépendantes.', abouti: true },
+      { t: 'L\'absorption réelle des mousses pyramidales — sans importance', s: 'Recherche faite, puis mise hors du projet : la maquette est un objet d\'aspect, pas un dispositif. NRC 0,70 à 1,00 selon l\'épaisseur ; 0,18 à 0,24 à 125 Hz. Gardé pour mémoire, pas pour décider.', abouti: false },
+      { t: 'Une application Android pour un fichier hors ligne', s: 'Trois outils officiels suffisent : aapt2, d8, apksigner. Aucun magasin, aucun compte développeur, aucun frais. L\'application a été construite et signée v1+v2+v3.', abouti: true },
+      { t: 'Manette du vélo — prix relevés et modèle retenu (19/11)', s: 'Choix : AdreaPocket 5F36POIGELTROT, 13,99 €, 5 fils (rouge +5 V, noir masse, blanc signal sur A0 ; 2 fils « Indicator »), guidon 22 mm (trou 22,2 mm). En rupture — décision d\'attendre plutôt que payer plus cher, le vélo ne roulant pas en hiver. Comparatif du jour : MotoQuadElec 20 € (effet Hall 5 fils, stock Normandie, 2ᵉ connecteur = éclairage, pas coupe-circuit) ; MonsterBike62 25,99 € (bouton coupe-circuit, le plus sûr si AdreaPocket ne revient pas) ; Cdiscount 17-22 €. Anciennes réfs de la fiche du 13/11 : Enlybee B0DB6WCQVV 16,39 € (Amazon, indisponible) et Yosoo B08KY8HDN8 16,75 €. Alerte : il n\'y en a pas. Le relevé de la page AdreaPocket se fait à la main, quand on y jette un œil — le planificateur n\'a jamais déclenché le robot (constat du 20/11), et le tableau affiche simplement la date du dernier relevé. Retour en stock : à vérifier soi-même.', abouti: true }
+    ],
+    condense: [
+      ['Trois notes sont devenues une.', '24 854 caractères au lieu de 59 195 — la fusion n\'a rien perdu, sauf ce qui était faux.'],
+      ['Six travaux de 2024-2026 tiennent.', 'Revérifiés : trois identifiants interrogés en direct, trois ouvrages confirmés par leur éditeur.'],
+      ['Une erreur trouvée et corrigée.', 'Une page d\'écart sur un ouvrage — le genre d\'erreur qui ne se voit qu\'en interrogeant la référence, pas en relisant le texte.'],
+      ['Sept questions restent ouvertes.', 'Ce n\'est pas un manque : c\'est une décision de méthode, écrite noir sur blanc dans la note.'],
+      ['Une application Android est construite et signée.', 'Un mégaoctet, aucune permission, aucune connexion. Elle s\'installe et fonctionne en avion.'],
+      ['Une maquette a été montée une première fois.', 'Elle tient — il reste à la vérifier et à la peaufiner.'],
+      ['Le vélo attend une manette.', 'La batterie serait offerte ; tout le reste est écrit et prêt.'],
+      ['Le tableau de bord et les sites sont en ligne.', 'Un seul fichier autonome, sans suivi, utilisable en ligne comme hors ligne.']
+    ]
+  };
+
+  function clone(obj){ return JSON.parse(JSON.stringify(obj)); }
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function norm(s){
+    return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  }
+
+  // BASE_DATA = dernière version connue de projets.json (référence pour
+  // l'indicateur « modifications en attente »). Initialement = secours intégré,
+  // puis remplacée par le contenu de projets.json dès qu'il est chargé.
+  let BASE_DATA = clone(DEFAULT_DATA);
+  let DATA_SOURCE = 'hors-ligne (secours intégré)';
+  let ghBusy = false;
+
+  function normalizeData(d){
+    if(!d || !Array.isArray(d.projets) || !Array.isArray(d.veille)) return null;
+    if(!Array.isArray(d.condense)) d.condense = clone(DEFAULT_DATA.condense);
+    if(typeof d.version !== 'string') d.version = '2026-11-16';
+    if(d.version <= '2026-11-17'){
+      const ia = d.projets.find(p => p && p.id === 'ia-decouverte');
+      if(ia && Array.isArray(ia.etapes)){
+        const ancienneEtape = "Brancher la zone « Mon IA privée » du tableau de bord sur l'API";
+        ia.etapes = ia.etapes.filter(e => !e || e.t !== ancienneEtape);
+      }
+      d.version = '2026-11-18';
+    }
+    return d;
+  }
+
+  function loadState(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return clone(BASE_DATA);
+      const parsed = normalizeData(JSON.parse(raw));
+      if(parsed) return parsed;
+    }catch(e){}
+    return clone(BASE_DATA);
+  }
+
+  let state = loadState();
+  let projFilter = 'all';
+  let veilleFilter = 'all';
+  let openCards = new Set();
+
+  function isDirty(){
+    return JSON.stringify(state) !== JSON.stringify(BASE_DATA);
+  }
+
+  function pendingSummary(){
+    // Compte approximatif des différences pour l'indicateur.
+    let n = 0;
+    const baseIds = new Set(BASE_DATA.projets.map(p => p.id));
+    const stateIds = new Set(state.projets.map(p => p.id));
+    state.projets.forEach(p => {
+      const b = BASE_DATA.projets.find(x => x.id === p.id);
+      if(!b){ n++; return; }
+      if(JSON.stringify(b) !== JSON.stringify(p)) n++;
+    });
+    BASE_DATA.projets.forEach(p => { if(!stateIds.has(p.id)) n++; });
+    if(JSON.stringify(BASE_DATA.veille) !== JSON.stringify(state.veille)) n += Math.abs(state.veille.length - BASE_DATA.veille.length) || 1;
+    if(JSON.stringify(BASE_DATA.condense) !== JSON.stringify(state.condense)) n++;
+    return n;
+  }
+
+  function saveState(){
+    try{
+      if(isDirty()) localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      else localStorage.removeItem(STORAGE_KEY);
+    }catch(e){}
+    document.getElementById('savebar').classList.toggle('on', isDirty());
+    updatePendingUI();
+  }
+
+  //  L'outillage de publication vit dans le code mais ne s'affiche plus :
+  //  le site ne raconte pas comment il est fabriqué. Rien à mettre à jour
+  //  visuellement — on garde la fonction pour ne pas casser les appels.
+  function updatePendingUI(){}
+
+  function getToken(){
+    try{ return (localStorage.getItem(TOKEN_KEY) || '').trim(); }catch(e){ return ''; }
+  }
+  function setToken(t){
+    try{
+      if(t) localStorage.setItem(TOKEN_KEY, t.trim());
+      else localStorage.removeItem(TOKEN_KEY);
+    }catch(e){}
+    updatePendingUI();
+    renderGhSetup();
+  }
+
+  function b64encode(str){
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    bytes.forEach(b => { bin += String.fromCharCode(b); });
+    return btoa(bin);
+  }
+  function b64decode(b64){
+    const bin = atob(b64.replace(/\s/g, ''));
+    const bytes = new Uint8Array(bin.length);
+    for(let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function ghMsg(kind, text){
+    const el = document.getElementById('gh-msg');
+    if(!el) return;
+    el.className = 'gh-msg on ' + kind;
+    el.textContent = text;
+  }
+  function ghMsgClear(){
+    const el = document.getElementById('gh-msg');
+    if(el){ el.className = 'gh-msg'; el.textContent = ''; }
+  }
+
+  // Charge projets.json au démarrage (avec secours hors ligne).
+  async function loadFromServer(){
+    try{
+      const res = await fetch(GH_FILE + '?v=' + Date.now(), { cache: 'no-store' });
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      const data = normalizeData(await res.json());
+      if(!data) throw new Error('Format non reconnu');
+      const hadLocalEdits = isDirty();
+      BASE_DATA = data;
+      DATA_SOURCE = 'projets.json';
+      if(!hadLocalEdits){
+        // Pas de brouillon local : on adopte la version publiée.
+        state = clone(BASE_DATA);
+        try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+      }
+      renderAll();
+    }catch(e){
+      // Secours hors ligne : on garde BASE_DATA = DEFAULT_DATA (déjà en place).
+      DATA_SOURCE = 'hors-ligne (secours intégré)';
+      updatePendingUI();
+    }
+  }
+
+  //  Relevé de la manette : facultatif. Sans fichier, aucune alerte ne s'affiche.
+  chargerAlerteManette();
+
+  let toastTimer = null;
+  function showToast(msg){
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('on'), 2600);
+  }
+
+  function projectStats(p){
+    const total = p.etapes.length;
+    const done = p.etapes.filter(e => e.ok).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    let cls = 'cadre', label = 'Commencé';
+    if(total > 0 && done === total){ cls = 'fini'; label = 'Terminé'; }
+    else if(pct >= 50){ cls = 'encours'; label = 'En cours'; }
+    const nextStep = p.etapes.find(e => !e.ok);
+    return { total, done, pct, cls, label, nextStep };
+  }
+
+  function renderKPIs(){
+    const nbProj = state.projets.length;
+    let nbFinis = 0, totalDone = 0, totalSteps = 0;
+    state.projets.forEach(p => {
+      const st = projectStats(p);
+      if(st.cls === 'fini') nbFinis++;
+      totalDone += st.done;
+      totalSteps += st.total;
+    });
+    const globalPct = totalSteps ? Math.round((totalDone / totalSteps) * 100) : 0;
+    const vOk = state.veille.filter(v => v.abouti).length;
+    const vRien = state.veille.length - vOk;
+
+    document.getElementById('kpi-grid').innerHTML =
+      '<div class="kpi"><b>' + nbProj + '</b><span>Projets</span></div>' +
+      '<div class="kpi"><b>' + nbFinis + '</b><span>Terminés</span></div>' +
+      '<div class="kpi"><b>' + totalDone + '/' + totalSteps + '</b><span>Étapes faites</span></div>' +
+      '<div class="kpi kpi-accent"><b>' + globalPct + ' %</b><span>Avancement</span><div class="mini-bar"><i style="width:' + globalPct + '%"></i></div></div>' +
+      '<div class="kpi"><b>' + state.veille.length + '</b><span>Recherches</span><span class="sub">' + vOk + ' retenues · ' + vRien + ' sans résultat</span></div>';
+
+    document.getElementById('cnt-all').textContent = '(' + nbProj + ')';
+    document.getElementById('cnt-open').textContent = '(' + (nbProj - nbFinis) + ')';
+    document.getElementById('cnt-done').textContent = '(' + nbFinis + ')';
+  }
+
+  function renderFocus(){
+    const openProj = state.projets.filter(p => projectStats(p).cls !== 'fini');
+    const doneWithOpen = state.projets.filter(p => projectStats(p).cls === 'fini' && p.ouvert);
+    let html = '<div class="focus-card">';
+    if(!openProj.length){
+      html += '<div class="focus-row"><div><div class="focus-proj">Bravo</div><div class="focus-act">Tous les projets listés ont toutes leurs étapes cochées.</div></div></div>';
+    } else {
+      openProj.forEach(p => {
+        const st = projectStats(p);
+        html +=
+          '<div class="focus-row">' +
+            '<div>' +
+              '<div class="focus-proj">' + esc(p.nom) + ' <span class="focus-pct">' + st.done + '/' + st.total + ' · ' + st.pct + ' %</span></div>' +
+              '<div class="focus-act">' + esc(st.nextStep ? st.nextStep.t : 'Aucune étape restante') + '</div>' +
+            '</div>' +
+            '<a class="focus-go" href="#proj-' + esc(p.id) + '" data-jump="' + esc(p.id) + '">Ouvrir →</a>' +
+          '</div>';
+      });
+    }
+    html += '</div>';
+    if(doneWithOpen.length){
+      html += '<div class="focus-open"><b>Points ouverts sur les projets terminés :</b> ' +
+        doneWithOpen.map(p => '<b>' + esc(p.nom) + '</b> — ' + esc(p.ouvert)).join(' &nbsp;·&nbsp; ') +
+      '</div>';
+    }
+    document.getElementById('focus-zone').innerHTML = html;
+  }
+
+  function renderOverview(){
+    const sorted = state.projets.slice().sort((a, b) => projectStats(b).pct - projectStats(a).pct);
+    document.getElementById('overview-bars').innerHTML = sorted.map(p => {
+      const st = projectStats(p);
+      return '<a class="b" href="#proj-' + esc(p.id) + '" data-jump="' + esc(p.id) + '">' +
+        '<span class="bn">' + esc(p.nom) + '</span>' +
+        '<span class="bb"><i class="' + st.cls + '" style="width:' + st.pct + '%"></i></span>' +
+        '<span class="bc">' + st.done + '/' + st.total + '</span>' +
+        '<span class="bp">' + st.pct + ' %</span>' +
+      '</a>';
+    }).join('');
+  }
+
+  function updateToggleAllLabel(){
+    const btn = document.getElementById('btn-toggle-all');
+    const allOpen = state.projets.length > 0 && state.projets.every(p => openCards.has(p.id));
+    btn.textContent = allOpen ? 'Tout replier' : 'Tout déplier';
+  }
+
+  // Photos des projets (secours si le champ « photo » est absent de projets.json)
+  const PHOTOS = {
+    'notes':'img/notes.jpg',
+    'sites':'img/sites.jpg',
+    'poche':'img/poche.jpg',
+    'maquette':'img/maquette.jpg',
+    'velo':'img/velo.jpg',
+    'ia-decouverte':'img/ia.jpg',
+  };
+
+  //  Alerte « manette du vélo » — lue dans alerte-manette.json, écrit à la main
+  //  (le robot n'a jamais tourné tout seul : constat du 20/11). Si le fichier
+  //  manque ou est illisible, on n'affiche RIEN : pas de faux voyant.
+  let ALERTE_MANETTE = null;
+  async function chargerAlerteManette(){
+    try{
+      const r = await fetch('alerte-manette.json?v=' + Date.now(), { cache: 'no-store' });
+      if(!r.ok) return;
+      const a = await r.json();
+      if(!a || !a.etat) return;
+      ALERTE_MANETTE = a;
+    }catch(e){ return; }
+    renderProjects();
+  }
+  function alerteManetteHTML(pid){
+    if(pid !== 'velo' || !ALERTE_MANETTE) return '';
+    const a = ALERTE_MANETTE;
+    const dispo = a.etat === 'disponible';
+    const inconnu = a.etat === 'inconnu';
+    const cls = dispo ? 'ok' : (inconnu ? 'inconnu' : 'rupture');
+    const titre = dispo ? 'De nouveau en stock — à commander'
+                : inconnu ? 'Disponibilité inconnue'
+                : 'En rupture — l’alerte surveille';
+    const quand = String(a.verifie_le || '').slice(0, 10).split('-').reverse().join('/');
+    const lien = a.url
+      ? ' <a href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">Ouvrir la fiche de la boutique ↗</a>'
+      : '';
+    return '<div class="alerte-manette ' + cls + '">' +
+      '<b>' + titre + '</b> — ' + esc(a.produit || '') +
+      (a.prix ? ' · <b>' + esc(a.prix) + '</b>' : '') +
+      (a.reference ? ' · réf. ' + esc(a.reference) : '') +
+      '<span class="am-detail">' + esc(a.detail || '') + (quand ? ' · relevé du ' + quand : '') + lien + '</span>' +
+    '</div>';
+  }
+
+  function renderProjects(){
+    const list = state.projets.filter(p => {
+      const st = projectStats(p);
+      if(projFilter === 'open') return st.cls !== 'fini';
+      if(projFilter === 'done') return st.cls === 'fini';
+      return true;
+    });
+
+    updateToggleAllLabel();
+
+    if(!list.length){
+      document.getElementById('projects-list').innerHTML = '<p class="vide">Aucun projet dans cette vue.</p>';
+      return;
+    }
+
+    document.getElementById('projects-list').innerHTML = list.map(p => {
+      const st = projectStats(p);
+      const isOpen = openCards.has(p.id);
+      const proxHtml = st.nextStep
+        ? '<div class="prox"><span class="lab">La prochaine étape</span><p>' + esc(st.nextStep.t) + '</p></div>'
+        : '<div class="prox done"><span class="lab">Statut</span><p>Toutes les étapes sont faites (' + st.total + ' / ' + st.total + ').</p></div>';
+
+      const noteHtml = p.ouvert
+        ? '<div class="decision-note"><b>Note :</b> ' + esc(p.ouvert) + '</div>'
+        : '';
+
+      const stepsHtml = p.etapes.map((e, idx) =>
+        '<li class="' + (e.ok ? 'oui' : 'non') + '">' +
+          '<label>' +
+            '<input type="checkbox" data-pid="' + esc(p.id) + '" data-idx="' + idx + '"' + (e.ok ? ' checked' : '') + '>' +
+            '<span class="et-txt">' + esc(e.t) + '</span>' +
+          '</label>' +
+          (e.custom ? '<button class="del-btn" type="button" title="Supprimer cette étape" data-del-step="' + esc(p.id) + ':' + idx + '">×</button>' : '') +
+        '</li>'
+      ).join('');
+
+      const photoSrc = p.photo || PHOTOS[p.id] || '';
+      const photoHtml = photoSrc
+        ? '<div class="p-photo"><img src="' + esc(photoSrc) + '" alt="" loading="lazy" width="660" height="180"></div>'
+        : '';
+
+      return '<article class="p ' + st.cls + '" id="proj-' + esc(p.id) + '">' +
+        '<header>' +
+          '<h3>' + esc(p.nom) + '</h3>' +
+          '<div class="p-head-right">' +
+            '<span class="tag ' + st.cls + '">' + st.label + '</span>' +
+            (p.custom ? '<button class="del-btn" type="button" title="Supprimer ce projet ajouté" data-del-proj="' + esc(p.id) + '">×</button>' : '') +
+          '</div>' +
+        '</header>' +
+        photoHtml +
+        alerteManetteHTML(p.id) +
+        '<p class="idee">' + esc(p.idee) + '</p>' +
+        '<div class="jauge" role="img" aria-label="' + st.done + ' étapes sur ' + st.total + '"><i class="' + st.cls + '" style="width:' + st.pct + '%"></i></div>' +
+        '<p class="compte"><b>' + st.done + '</b> / ' + st.total + ' étapes · <b>' + st.pct + ' %</b></p>' +
+        '<div class="fin"><span class="lab">Il sera fini quand</span><p>' + esc(p.fin) + '</p></div>' +
+        proxHtml +
+        noteHtml +
+        '<details data-pid="' + esc(p.id) + '"' + (isOpen ? ' open' : '') + '>' +
+          '<summary>Les ' + st.total + ' étapes (' + st.done + ' faites)</summary>' +
+          '<ul class="etapes">' + stepsHtml + '</ul>' +
+          '<form class="add-step" data-add-step="' + esc(p.id) + '">' +
+            '<input type="text" placeholder="Ajouter une étape à ce projet…" aria-label="Nouvelle étape pour ' + esc(p.nom) + '">' +
+            '<button type="submit">+ Ajouter</button>' +
+          '</form>' +
+        '</details>' +
+      '</article>';
+    }).join('');
+  }
+
+  function renderVeille(){
+    const total = state.veille.length;
+    const okCount = state.veille.filter(v => v.abouti).length;
+    const rienCount = total - okCount;
+    document.getElementById('veille-count').textContent = total;
+    document.getElementById('vcnt-all').textContent = '(' + total + ')';
+    document.getElementById('vcnt-ok').textContent = '(' + okCount + ')';
+    document.getElementById('vcnt-rien').textContent = '(' + rienCount + ')';
+
+    const list = state.veille.filter(v => {
+      if(veilleFilter === 'ok') return v.abouti;
+      if(veilleFilter === 'rien') return !v.abouti;
+      return true;
+    });
+    const z = document.getElementById('veille');
+    if(!list.length){
+      z.innerHTML = '<p class="vide">Aucune recherche dans ce filtre.</p>';
+      return;
+    }
+    z.innerHTML = list.map(v => {
+      const b = v.abouti
+        ? '<span class="badge ok">retenu</span>'
+        : '<span class="badge rien">sans résultat</span>';
+      return '<div class="v"><div class="vt">' + esc(v.t) + b + '</div><div class="vs">' + esc(v.s) + '</div></div>';
+    }).join('');
+  }
+
+  function renderCondense(){
+    document.getElementById('condense-list').innerHTML = state.condense.map(c =>
+      '<li><b>' + esc(c[0]) + '</b> ' + esc(c[1]) + '</li>'
+    ).join('');
+  }
+
+  function buildCorpus(){
+    const items = [];
+    state.projets.forEach(p => {
+      const txt = [p.idee, p.fin, p.ouvert || '', ...p.etapes.map(e => e.t)].join(' · ');
+      items.push({ t: 'Projet — ' + p.nom, s: txt, href: '#proj-' + p.id, pid: p.id });
+    });
+    state.veille.forEach(v => {
+      items.push({ t: 'Veille — ' + v.t, s: v.s, href: '#section-veille' });
+    });
+    state.condense.forEach(c => {
+      items.push({ t: 'Condensé', s: c[0] + ' ' + c[1], href: '#condense' });
+    });
+    return items.map(it => ({ ...it, n: norm(it.t + ' ' + it.s) }));
+  }
+
+  function runSearch(){
+    const qz = document.getElementById('q');
+    const rz = document.getElementById('res');
+    const b = qz.value.trim();
+    if(b.length < 2){
+      rz.innerHTML = '<p class="vide">Deux ou trois lettres suffisent. La recherche se fait uniquement dans cette page — aucune donnée n\'est envoyée.</p>';
+      return;
+    }
+    const a = norm(b);
+    const corpus = buildCorpus();
+    const hits = [];
+    corpus.forEach(d => {
+      const sNorm = norm(d.s);
+      let pos = sNorm.indexOf(a);
+      if(pos !== -1){
+        hits.push({ t: d.t, href: d.href, pid: d.pid, txt: d.s.slice(Math.max(0, pos - 85), Math.min(d.s.length, pos + a.length + 135)) });
+      } else if(norm(d.t).indexOf(a) !== -1){
+        hits.push({ t: d.t, href: d.href, pid: d.pid, txt: d.s.slice(0, 200) });
+      }
+    });
+    if(!hits.length){
+      rz.innerHTML = '<p class="vide">Rien dans ce tableau de bord pour « ' + esc(b) + ' ».</p>';
+      return;
+    }
+    rz.innerHTML = '<p class="vide">' + hits.length + ' passage(s) trouvé(s).</p>' + hits.map(r => {
+      let t = esc(r.txt);
+      const j = norm(r.txt).indexOf(a);
+      if(j >= 0){
+        const rawBefore = r.txt.slice(0, j);
+        const rawMatch = r.txt.slice(j, j + a.length);
+        const rawAfter = r.txt.slice(j + a.length);
+        t = esc(rawBefore) + '<mark>' + esc(rawMatch) + '</mark>' + esc(rawAfter);
+      }
+      return '<a class="r" href="' + esc(r.href) + '"' + (r.pid ? ' data-jump="' + esc(r.pid) + '"' : '') + '>' +
+        '<div class="rs">' + esc(r.t) + '</div>…' + t + '…</a>';
+    }).join('');
+  }
+
+  // Pourquoi l'IA locale a été abandonnée (19 novembre 2026) — décision de
+  // l'humain. Le site n'a pas à l'afficher, mais une session future doit la
+  // connaître avant de reproposer de faire tourner un modèle sur ce PC.
+  const NOTE_IA_LOCALE_ABANDONNEE =
+    'IA locale abandonnée le 19/11/2026 : le PC de la maison est un vieux PC, trop faible pour un modèle. '
+    + 'Reste les assistants en ligne. Ne pas reproposer LM Studio sur cette machine.';
+
+  function renderAll(){
+    renderKPIs();
+    renderFocus();
+    renderOverview();
+    renderProjects();
+    renderVeille();
+    renderCondense();
+    runSearch();
+    saveState();
+  }
+
+  // Événements : cases à cocher, ajout/suppression d'étapes, ouverture <details>
+  document.getElementById('projects-list').addEventListener('change', e => {
+    const cb = e.target.closest('input[type="checkbox"][data-pid]');
+    if(!cb) return;
+    const pid = cb.getAttribute('data-pid');
+    const idx = Number(cb.getAttribute('data-idx'));
+    const p = state.projets.find(x => x.id === pid);
+    if(!p || !p.etapes[idx]) return;
+    p.etapes[idx].ok = cb.checked;
+    openCards.add(pid);
+    renderAll();
+    showToast(cb.checked ? 'Étape cochée' : 'Étape décochée');
+  });
+
+  document.getElementById('projects-list').addEventListener('toggle', e => {
+    const det = e.target;
+    if(det.tagName !== 'DETAILS') return;
+    const pid = det.getAttribute('data-pid');
+    if(!pid) return;
+    if(det.open) openCards.add(pid);
+    else openCards.delete(pid);
+    updateToggleAllLabel();
+  }, true);
+
+  document.getElementById('projects-list').addEventListener('submit', e => {
+    const form = e.target.closest('form[data-add-step]');
+    if(!form) return;
+    e.preventDefault();
+    const pid = form.getAttribute('data-add-step');
+    const input = form.querySelector('input');
+    const val = input.value.trim();
+    if(!val) return;
+    const p = state.projets.find(x => x.id === pid);
+    if(!p) return;
+    p.etapes.push({ t: val, ok: false, custom: true });
+    openCards.add(pid);
+    renderAll();
+    showToast('Étape ajoutée à « ' + p.nom + ' »');
+  });
+
+  document.getElementById('projects-list').addEventListener('click', e => {
+    const delStep = e.target.closest('[data-del-step]');
+    if(delStep){
+      const [pid, idxStr] = delStep.getAttribute('data-del-step').split(':');
+      const p = state.projets.find(x => x.id === pid);
+      if(p){
+        p.etapes.splice(Number(idxStr), 1);
+        renderAll();
+        showToast('Étape supprimée');
+      }
+      return;
+    }
+    const delProj = e.target.closest('[data-del-proj]');
+    if(delProj){
+      const pid = delProj.getAttribute('data-del-proj');
+      const p = state.projets.find(x => x.id === pid);
+      if(p && confirm('Supprimer le projet « ' + p.nom + ' » ?')){
+        state.projets = state.projets.filter(x => x.id !== pid);
+        openCards.delete(pid);
+        renderAll();
+        showToast('Projet supprimé');
+      }
+    }
+  });
+
+  // Déplie un projet et fait défiler jusqu'à lui (sans toucher à l'URL).
+  function openAndScroll(pid, opts){
+    if(!pid) return false;
+    const p = state.projets.find(x => x.id === pid);
+    if(!p) return false;
+    const smooth = !(opts && opts.instant);
+    if(projFilter !== 'all'){
+      projFilter = 'all';
+      document.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active', b.getAttribute('data-filter') === 'all'));
+    }
+    const wasOpen = openCards.has(pid);
+    openCards.add(pid);
+    renderProjects();
+    const target = document.getElementById('proj-' + pid);
+    if(!target) return false;
+    if(!smooth){ document.documentElement.style.scrollBehavior = 'auto'; }
+    if(typeof target.scrollIntoView === 'function'){
+      target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    }
+    if(!smooth){
+      document.documentElement.style.scrollBehavior = '';
+      if(wasOpen) return true; // déjà ouvert : pas de nouvelle mise en évidence
+      target.classList.remove('flash');
+      void target.offsetWidth; // relance l'animation si on reclique
+      target.classList.add('flash');
+      setTimeout(() => target.classList.remove('flash'), 1600);
+    }
+    return true;
+  }
+
+  // Saut direct vers un projet (ouvre ses étapes automatiquement)
+  document.body.addEventListener('click', e => {
+    const link = e.target.closest('[data-jump]');
+    if(!link) return;
+    e.preventDefault();
+    const pid = link.getAttribute('data-jump');
+    if(openAndScroll(pid)){
+      // L'URL n'est qu'un agrément : certains navigateurs la refusent (fichier
+      // ouvert par double-clic, page affichée en cadre). Ça ne doit jamais
+      // interrompre le saut vers le projet.
+      try{ history.replaceState(null, '', '#proj-' + pid); }catch(e){}
+      return;
+    }
+    // Lien trouvé dans la recherche : le projet n'est pas affiché (filtre, carte retirée).
+    // On retombe sur le comportement normal du lien pour ne pas laisser un clic sans effet.
+    const href = link.getAttribute('href') || '';
+    const dest = document.getElementById(href.replace(/^#/, ''));
+    if(dest && typeof dest.scrollIntoView === 'function') dest.scrollIntoView();
+  });
+
+  // Ancre de l'URL au démarrage : #proj-<id> (lien partagé, raccourci, rechargement)
+  function pidFromHash(hash){
+    const m = /^#proj-([\w-]+)$/.exec(hash || '');
+    return m ? m[1] : '';
+  }
+
+  function openFromHash(opts){
+    const pid = pidFromHash(location.hash);
+    if(!pid) return false;
+    return openAndScroll(pid, opts);
+  }
+
+  window.addEventListener('hashchange', () => {
+    if(pidFromHash(location.hash)) openFromHash();
+  });
+
+  // Filtres projets
+  document.querySelectorAll('[data-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      projFilter = btn.getAttribute('data-filter');
+      document.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active', b === btn));
+      renderProjects();
+    });
+  });
+
+  // Tout déplier / replier
+  document.getElementById('btn-toggle-all').addEventListener('click', function(){
+    const allOpen = state.projets.length > 0 && state.projets.every(p => openCards.has(p.id));
+    if(allOpen) openCards.clear();
+    else state.projets.forEach(p => openCards.add(p.id));
+    renderProjects();
+  });
+
+  // Filtres veille
+  document.querySelectorAll('[data-vfilter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      veilleFilter = btn.getAttribute('data-vfilter');
+      document.querySelectorAll('[data-vfilter]').forEach(b => b.classList.toggle('active', b === btn));
+      renderVeille();
+    });
+  });
+
+  // Recherche
+  document.getElementById('q').addEventListener('input', runSearch);
+  document.getElementById('q').addEventListener('keydown', e => { if(e.key === 'Enter') runSearch(); });
+
+  // Impression
+  document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+  // Modales
+  function openModal(id){ document.getElementById(id).classList.add('on'); }
+  function closeModal(id){ document.getElementById(id).classList.remove('on'); }
+  document.getElementById('btn-data').addEventListener('click', () => openModal('modal-data'));
+  document.getElementById('btn-top-add-proj').addEventListener('click', () => openModal('modal-proj'));
+  document.getElementById('btn-add-proj').addEventListener('click', () => openModal('modal-proj'));
+  document.getElementById('btn-add-veille').addEventListener('click', () => openModal('modal-veille'));
+  document.querySelectorAll('[data-close]').forEach(b => {
+    b.addEventListener('click', () => closeModal(b.getAttribute('data-close')));
+  });
+  document.querySelectorAll('.modal-bg').forEach(bg => {
+    bg.addEventListener('click', e => { if(e.target === bg) bg.classList.remove('on'); });
+  });
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape') document.querySelectorAll('.modal-bg.on').forEach(m => m.classList.remove('on'));
+  });
+
+  // Ajouter un projet
+  document.getElementById('form-proj').addEventListener('submit', e => {
+    e.preventDefault();
+    const nom = document.getElementById('fp-nom').value.trim();
+    const idee = document.getElementById('fp-idee').value.trim();
+    const fin = document.getElementById('fp-fin').value.trim();
+    const etapes = document.getElementById('fp-etapes').value
+      .split('\n').map(s => s.trim()).filter(Boolean)
+      .map(t => ({ t, ok: false, custom: true }));
+    if(!nom || !etapes.length) return;
+    const id = 'p-' + Date.now().toString(36);
+    state.projets.push({ id, nom, idee, fin, ouvert: '', etapes, custom: true });
+    openCards.add(id);
+    e.target.reset();
+    closeModal('modal-proj');
+    renderAll();
+    showToast('Projet « ' + nom + ' » ajouté');
+  });
+
+  // Ajouter une recherche à la veille
+  document.getElementById('form-veille').addEventListener('submit', e => {
+    e.preventDefault();
+    const t = document.getElementById('fv-titre').value.trim();
+    const abouti = document.getElementById('fv-statut').value === 'ok';
+    const s = document.getElementById('fv-synth').value.trim();
+    if(!t || !s) return;
+    state.veille.unshift({ t, s, abouti, custom: true });
+    e.target.reset();
+    closeModal('modal-veille');
+    renderAll();
+    showToast('Recherche ajoutée à la veille');
+  });
+
+  // Export / Import / Copier / Réinitialiser
+  function exportJSON(){
+    const payload = JSON.stringify(state, null, 2);
+    const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
+    const a = document.createElement('a');
+    const d = new Date().toISOString().slice(0, 10);
+    a.href = URL.createObjectURL(blob);
+    a.download = 'tableau-de-bord-' + d + '.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 200);
+    showToast('Sauvegarde exportée');
+  }
+
+  function resetState(){
+    if(!confirm('Revenir à la version de référence (projets.json) ? Les modifications faites sur cet appareil seront effacées.')) return;
+    state = clone(BASE_DATA);
+    openCards.clear();
+    closeModal('modal-data');
+    renderAll();
+    showToast('État réinitialisé');
+  }
+
+  document.getElementById('m-export').addEventListener('click', exportJSON);
+  document.getElementById('sb-export').addEventListener('click', exportJSON);
+  document.getElementById('m-reset').addEventListener('click', resetState);
+  document.getElementById('sb-reset').addEventListener('click', resetState);
+
+  document.getElementById('m-import-btn').addEventListener('click', () => {
+    document.getElementById('m-import-file').click();
+  });
+  document.getElementById('m-import-file').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try{
+        const imported = JSON.parse(String(reader.result));
+        if(!imported || !Array.isArray(imported.projets) || !Array.isArray(imported.veille)){
+          throw new Error('Format non reconnu');
+        }
+        if(!Array.isArray(imported.condense)) imported.condense = clone(BASE_DATA.condense);
+        state = normalizeData(imported);
+        closeModal('modal-data');
+        renderAll();
+        showToast('Sauvegarde importée');
+      }catch(err){
+        alert('Impossible de lire ce fichier JSON : ' + err.message);
+      }
+      e.target.value = '';
+    };
+    reader.readAsText(file, 'utf-8');
+  });
+
+  document.getElementById('m-copy').addEventListener('click', () => {
+    const lines = ['TABLEAU DE BORD — ' + new Date().toLocaleDateString('fr-FR'), ''];
+    state.projets.forEach(p => {
+      const st = projectStats(p);
+      lines.push('• ' + p.nom + ' — ' + st.done + '/' + st.total + ' (' + st.pct + ' %) [' + st.label + ']');
+      if(st.nextStep) lines.push('  Prochaine étape : ' + st.nextStep.t);
+      else if(p.ouvert) lines.push('  Point ouvert : ' + p.ouvert);
+    });
+    const txt = lines.join('\n');
+    const fallbackCopy = () => {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('Résumé copié');
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt)
+        .then(() => showToast('Résumé copié dans le presse-papiers'))
+        .catch(fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  });
+
+  // ============================================================
+  //  Publication des données — outillage interne, HORS INTERFACE.
+  //  Plus aucun élément ne l'appelle : le site ne raconte pas comment il est
+  //  fabriqué. Conservé pour ne rien casser ; un bouton peut le rappeler.
+  //  La clé fine-grained vit uniquement dans le navigateur (localStorage).
+  // ============================================================
+  async function ghApi(method, path, body){
+    const res = await fetch('https://api.github.com' + path, {
+      method: method,
+      cache: 'no-store',
+      headers: {
+        'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        'Authorization': 'Bearer ' + getToken(),
+        'Content-Type': 'application/json'
+      },
+      body: body ? JSON.stringify(body) : undefined
+    });
+    let data = null;
+    try { data = await res.json(); } catch(e) { data = null; }
+    return { status: res.status, ok: res.ok, data: data };
+  }
+
+  async function testStoredToken(){
+    const t = getToken();
+    if(!t){ ghMsg('err', 'Aucune clé enregistrée.'); return; }
+    ghMsg('info', 'Test de la clé…');
+    try{
+      const r = await ghApi('GET', '/repos/' + GH_OWNER + '/' + GH_REPO);
+      if(r.status === 200) ghMsg('ok', 'Clé valide ✓ — accès au dépôt confirmé.');
+      else if(r.status === 401) ghMsg('err', 'Clé refusée (401) — regénérez-en une.');
+      else if(r.status === 403) ghMsg('err', 'Clé acceptée mais accès refusé (403) — vérifiez « Contents : Read and write ».');
+      else if(r.status === 404) ghMsg('err', 'Dépôt introuvable pour cette clé (404) — cochez bien « ' + GH_REPO + ' » dans « Only select repositories ».');
+      else ghMsg('err', 'Réponse inattendue de GitHub (HTTP ' + r.status + ').');
+    }catch(e){
+      ghMsg('err', 'Impossible de joindre api.github.com — vérifiez votre connexion Internet.');
+    }
+  }
+
+  async function publishToGitHub(){
+    const token = getToken();
+    if(!token){
+      renderGhSetup();
+      ghMsgClear();
+      openModal('modal-github');
+      ghMsg('info', 'Collez d’abord votre clé fine-grained ci-dessous — elle ne sera stockée que dans Brave sur ce PC.');
+      return;
+    }
+    if(ghBusy) return;
+    ghBusy = true;
+    updatePendingUI();
+    showToast('Publication sur GitHub…');
+    try{
+      const path = '/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + GH_FILE;
+      const current = await ghApi('GET', path + '?ref=' + encodeURIComponent(GH_BRANCH));
+      let sha;
+      if(current.status === 200 && current.data && current.data.sha) sha = current.data.sha;
+      else if(current.status === 404) { /* première publication : le fichier sera créé */ }
+      else if(current.status === 401) throw new Error('Clé refusée par GitHub (401) — vérifiez-la dans le réglage.');
+      else if(current.status === 403) throw new Error('Accès refusé (403) — la clé n’a peut-être pas la permission « Contents : Read and write ».');
+      else throw new Error('Impossible de lire projets.json sur GitHub (HTTP ' + current.status + ').' + (current.data && current.data.message ? ' — ' + current.data.message : ''));
+
+      const content = b64encode(JSON.stringify(state, null, 2) + '\n');
+      const body = {
+        message: 'projets.json — mise à jour depuis le tableau de bord',
+        content: content,
+        branch: GH_BRANCH
+      };
+      if(sha) body.sha = sha;
+
+      const put = await ghApi('PUT', path, body);
+      if(put.status === 200 || put.status === 201){
+        BASE_DATA = clone(state);
+        try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+        let stamp = '';
+        try{
+          stamp = new Date().toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+          localStorage.setItem(LAST_PUSH_KEY, stamp);
+        }catch(e){}
+        ghBusy = false;
+        renderAll();
+        updatePendingUI();
+        showToast('projets.json publié sur ' + GH_BRANCH + ' ✓');
+        if(document.getElementById('modal-github').classList.contains('on')){
+          ghMsg('ok', 'Publié sur ' + GH_BRANCH + ' ✓' + (put.data && put.data.commit && put.data.commit.sha ? ' (commit ' + put.data.commit.sha.slice(0, 7) + ')' : '') + ' — le site sera à jour dans un instant.');
+        }
+        return;
+      }
+      if(put.status === 409) throw new Error('Conflit (409) : projets.json a changé sur GitHub entre-temps. Rechargez la page pour récupérer la dernière version publiée, puis refaites vos modifications.');
+      if(put.status === 401) throw new Error('Clé refusée (401) — vérifiez-la dans le réglage.');
+      if(put.status === 403) throw new Error('Écriture refusée (403) — il manque la permission « Contents : Read and write » pour ' + GH_REPO + '.');
+      if(put.status === 404) throw new Error('Dépôt ou fichier introuvable (404) pour cette clé.');
+      if(put.status === 422) throw new Error('GitHub refuse le fichier (422)' + (put.data && put.data.message ? ' — ' + put.data.message : '') + '.');
+      throw new Error('Publication impossible (HTTP ' + put.status + ').' + (put.data && put.data.message ? ' — ' + put.data.message : ''));
+    }catch(err){
+      renderGhSetup();
+      openModal('modal-github');
+      if(err instanceof TypeError) ghMsg('err', 'Impossible de joindre api.github.com — vérifiez votre connexion Internet.');
+      else ghMsg('err', err.message || String(err));
+      showToast('Publication échouée');
+    }finally{
+      ghBusy = false;
+      updatePendingUI();
+    }
+  }
+
+  function renderGhSetup(){
+    const zone = document.getElementById('gh-setup-zone');
+    if(!zone) return;
+    const t = getToken();
+    const intro = t
+      ? '<p class="m-sub" style="margin:2px 0 10px">✓ Une clé est enregistrée dans Brave sur ce PC.</p>' +
+        '<div class="token-row"><input type="password" id="gh-token-input" readonly value="' + esc(t) + '" autocomplete="off" spellcheck="false" aria-label="Clé enregistrée"><button class="btn-top" type="button" id="gh-token-test">Tester la clé</button></div>' +
+        '<p class="m-sub" style="margin:12px 0 4px">Remplacer la clé (collez une nouvelle clé) :</p>' +
+        '<div class="token-row"><input type="password" id="gh-token-new" placeholder="github_pat_…" autocomplete="off" spellcheck="false" aria-label="Nouvelle clé"><button class="btn-save-big" type="button" id="gh-token-save">Enregistrer la clé</button></div>' +
+        '<p class="m-sub" style="margin-top:12px">Pour la révoquer : « Effacer la clé de Brave » ci-dessous, puis supprimez-la sur github.com → Settings → Developer settings.</p>'
+      : '<ol class="gh-steps">' +
+        '<li>Ouvrez <b>github.com</b> → votre photo de profil (en haut à droite) → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>' +
+        '<li><b>Token name</b> : <code>tableau-de-bord</code> · <b>Expiration</b> : 90 jours (au-delà, regénérez-en une).</li>' +
+        '<li><b>Repository access</b> → <b>Only select repositories</b> → cochez <code>' + GH_OWNER + '/' + GH_REPO + '</code> uniquement.</li>' +
+        '<li><b>Permissions</b> → <b>Repository permissions</b> → <b>Contents</b> → <b>Read and write</b>. Rien d’autre n’est nécessaire.</li>' +
+        '<li>Cliquez <b>Generate token</b>, copiez la clé (<code>github_pat_…</code>) — elle n’est affichée qu’une fois.</li>' +
+        '<li>Collez-la ci-dessous puis <b>Enregistrer la clé</b>. Elle restera uniquement dans Brave, sur ce PC.</li>' +
+        '</ol>' +
+        '<div class="token-row"><input type="password" id="gh-token-new" placeholder="github_pat_…" autocomplete="off" spellcheck="false" aria-label="Clé fine-grained GitHub"><button class="btn-save-big" type="button" id="gh-token-save">Enregistrer la clé</button></div>';
+    zone.innerHTML = intro;
+    const saveBtn = document.getElementById('gh-token-save');
+    if(saveBtn) saveBtn.addEventListener('click', () => {
+      const inp = document.getElementById('gh-token-new');
+      const val = ((inp && inp.value) || '').trim();
+      if(!val){ ghMsg('err', 'Collez d’abord la clé github_pat_…'); return; }
+      if(!/^github_pat_|^ghp_/.test(val)){ ghMsg('info', 'Format inhabituel — enregistrée quand même. Vérifiez avec « Tester la clé ».'); setToken(val); return; }
+      setToken(val);
+      ghMsg('ok', 'Clé enregistrée dans Brave ✓ — cliquez sur « Tester la clé » pour vérifier, puis fermez.');
+    });
+    const testBtn = document.getElementById('gh-token-test');
+    if(testBtn) testBtn.addEventListener('click', testStoredToken);
+  }
+
+  // ============================================================
+  //  Écran CORRIGER — gros pavés cliquables
+  // ============================================================
+  let corrigerView = { screen: 'menu', mode: 'project', pid: null, idx: -1 };
+
+  function openCorriger(){
+    corrigerView = { screen: 'menu', mode: 'project', pid: null, idx: -1 };
+    renderCorriger();
+    document.getElementById('corriger-overlay').classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCorriger(){
+    document.getElementById('corriger-overlay').classList.remove('on');
+    document.body.style.overflow = '';
+  }
+  function persistLocal(){ renderAll(); } // saveState() est appelé par renderAll
+
+  function pendingBtnHTML(){ return ''; }
+  function footNote(){
+    return '<p class="gh-hint" style="margin:12px 2px 0">Modifications appliquées immédiatement sur cet appareil. Elles seront reportées sur le site à la prochaine mise à jour.</p>';
+  }
+  function projectStatsShort(p){
+    const st = projectStats(p);
+    return st.done + '/' + st.total + ' étapes faites (' + st.pct + ' %) — ' + st.label;
+  }
+
+  function renderCorriger(){
+    const b = document.getElementById('corriger-body');
+    if(!b) return;
+    let html = '';
+    switch(corrigerView.screen){
+      case 'menu': html = viewMenu(); break;
+      case 'projects': html = viewProjectList(); break;
+      case 'edit-project': html = viewEditProject(); break;
+      case 'edit-steps': html = viewEditSteps(); break;
+      case 'add-project': html = viewAddProject(); break;
+      case 'veille': html = viewVeilleList(); break;
+      case 'edit-veille': html = viewEditVeille(); break;
+      case 'add-veille': html = viewAddVeille(); break;
+      default: html = viewMenu();
+    }
+    b.innerHTML = html;
+    wireCorrigerBody();
+  }
+
+  function viewMenu(){
+    const nProj = state.projets.length, nVeille = state.veille.length;
+    return '<div class="tile-grid">' +
+      '<button class="tile" type="button" data-nav="projects:project"><span class="tile-ico">✎</span><span class="tile-t">Corriger un projet</span><span class="tile-s">Titre, idée, critère de fin, point ouvert — ou supprimer le projet.</span></button>' +
+      '<button class="tile" type="button" data-nav="projects:steps"><span class="tile-ico">☑</span><span class="tile-t">Corriger les étapes d’un projet</span><span class="tile-s">Renommer, cocher, monter / descendre, ajouter, supprimer.</span></button>' +
+      '<button class="tile" type="button" data-nav="add-project"><span class="tile-ico">＋</span><span class="tile-t">Ajouter un nouveau projet</span><span class="tile-s">Nom, idée, critère de fin et la liste des étapes, une par ligne.</span></button>' +
+      '<button class="tile" type="button" data-nav="veille"><span class="tile-ico">◎</span><span class="tile-t">Corriger une fiche de veille</span><span class="tile-s">Les ' + nVeille + ' fiches : titre, synthèse, « retenu » ou « sans résultat ».</span></button>' +
+      '<button class="tile" type="button" data-nav="add-veille"><span class="tile-ico">＋</span><span class="tile-t">Ajouter une fiche de veille</span><span class="tile-s">Consigner une recherche — même si elle n’a rien donné.</span></button>' +
+      '<button class="tile" type="button" data-nav="projects:project" style="visibility:hidden" aria-hidden="true" tabindex="-1"><span class="tile-ico">·</span><span class="tile-t">·</span><span class="tile-s">·</span></button>' +
+      '</div>' +
+      '<div style="margin-top:16px">' + pendingBtnHTML() + '</div>' +
+      '<p class="gh-hint" style="margin:10px 2px 0">' + nProj + ' projets · ' + nVeille + ' fiches de veille · les données vivent dans <code>projets.json</code>.</p>';
+  }
+
+  function viewProjectList(){
+    const isSteps = corrigerView.mode === 'steps';
+    const back = '<button class="btn-back" type="button" data-back="menu">← Menu Corriger</button>';
+    const title = isSteps ? 'Quel projet : corriger ses étapes ?' : 'Quel projet : le corriger ?';
+    const rows = state.projets.map(p =>
+      '<button class="tile-row" type="button" data-pick-pid="' + esc(p.id) + '">' +
+        '<span class="tr-main"><span class="tr-t">' + esc(p.nom) + '</span>' +
+        '<span class="tr-s">' + esc(projectStatsShort(p)) + '</span></span>' +
+        '<span class="tr-arrow">›</span>' +
+      '</button>').join('');
+    return back + '<h4 class="c-subtitle">' + title + '</h4><div class="tile-list">' + rows + '</div>' + footNote();
+  }
+
+  function currentProject(){
+    return state.projets.find(p => p.id === corrigerView.pid) || null;
+  }
+
+  function viewEditProject(){
+    const p = currentProject();
+    if(!p) return viewProjectList();
+    const back = '<button class="btn-back" type="button" data-back="projects">← Projets</button>';
+    return back +
+      '<div class="corriger-form">' +
+        '<label class="fld" for="cp-nom">Titre du projet</label>' +
+        '<input type="text" id="cp-nom" value="' + esc(p.nom) + '" autocomplete="off">' +
+        '<label class="fld" for="cp-idee">L’idée, en une phrase</label>' +
+        '<textarea id="cp-idee">' + esc(p.idee || '') + '</textarea>' +
+        '<label class="fld" for="cp-fin">Critère de fin</label>' +
+        '<textarea id="cp-fin">' + esc(p.fin || '') + '</textarea>' +
+        '<label class="fld" for="cp-ouvert">Point ouvert (vide si rien)</label>' +
+        '<textarea id="cp-ouvert">' + esc(p.ouvert || '') + '</textarea>' +
+      '</div>' +
+      '<div class="corriger-actions">' +
+        '<button class="btn-save-big" type="button" data-goto-steps="' + esc(p.id) + '">☑ Corriger les étapes →</button>' +
+        '<span class="spacer"></span>' +
+        '<button class="btn-danger" type="button" id="cp-delete">Supprimer ce projet…</button>' +
+      '</div>' + footNote();
+  }
+
+  function viewEditSteps(){
+    const p = currentProject();
+    if(!p) return viewProjectList();
+    const n = p.etapes.length;
+    const rows = p.etapes.map((st, i) =>
+      '<div class="step-edit-row" data-step-row="' + i + '">' +
+        '<input type="checkbox" data-step-ok="' + i + '"' + (st.ok ? ' checked' : '') + ' aria-label="Étape faite">' +
+        '<input type="text" data-step-t="' + i + '" value="' + esc(st.t) + '" aria-label="Texte de l’étape ' + (i + 1) + '">' +
+        '<button class="mini-btn" type="button" data-step-up="' + i + '"' + (i === 0 ? ' disabled' : '') + ' title="Monter" aria-label="Monter">↑</button>' +
+        '<button class="mini-btn" type="button" data-step-down="' + i + '"' + (i === n - 1 ? ' disabled' : '') + ' title="Descendre" aria-label="Descendre">↓</button>' +
+        '<button class="mini-btn danger" type="button" data-step-del="' + i + '" title="Supprimer cette étape" aria-label="Supprimer cette étape">✕</button>' +
+      '</div>').join('');
+    return '<button class="btn-back" type="button" data-back="projects">← Projets</button>' +
+      '<h4 class="c-subtitle">Étapes — ' + esc(p.nom) + ' <span class="c-count">(' + p.etapes.filter(s => s.ok).length + '/' + n + ')</span></h4>' +
+      '<div class="corriger-form">' + (rows || '<p class="gh-hint">Aucune étape pour l’instant.</p>') +
+        '<div class="token-row" style="margin-top:14px"><input type="text" id="cs-new" placeholder="Nouvelle étape…" autocomplete="off"><button class="btn-save-big" type="button" id="cs-add">Ajouter</button></div>' +
+      '</div>' +
+      '<div class="corriger-actions"><span class="spacer"></span><button class="btn-save-big" type="button" data-back="menu">✓ Terminé</button></div>' +
+      footNote();
+  }
+
+  function viewAddProject(){
+    return '<button class="btn-back" type="button" data-back="menu">← Menu Corriger</button>' +
+      '<h4 class="c-subtitle">Ajouter un nouveau projet</h4>' +
+      '<form id="form-cor-proj" class="corriger-form">' +
+        '<label class="fld" for="np-nom">Titre du projet *</label>' +
+        '<input type="text" id="np-nom" required autocomplete="off" placeholder="Ex. : Repeindre la cuisine">' +
+        '<label class="fld" for="np-idee">L’idée, en une phrase</label>' +
+        '<textarea id="np-idee" placeholder="Pourquoi ce projet, en une ligne."></textarea>' +
+        '<label class="fld" for="np-fin">Critère de fin</label>' +
+        '<textarea id="np-fin" placeholder="Ce qui dira, sans discussion, que c’est fini."></textarea>' +
+        '<label class="fld" for="np-etapes">Étapes — une par ligne *</label>' +
+        '<textarea id="np-etapes" required placeholder="Première étape&#10;Deuxième étape&#10;Troisième étape"></textarea>' +
+        '<label class="fld" for="np-ouvert">Point ouvert (facultatif)</label>' +
+        '<input type="text" id="np-ouvert" autocomplete="off" placeholder="La question à trancher, s’il y en a une.">' +
+        '<div class="corriger-actions"><span class="spacer"></span><button class="btn-save-big" type="submit">＋ Créer le projet</button></div>' +
+      '</form>' + footNote();
+  }
+
+  function viewVeilleList(){
+    const rows = state.veille.map((v, i) => {
+      const badge = v.abouti ? '<span class="badge ok">retenu</span>' : '<span class="badge rien">sans résultat</span>';
+      const excerpt = v.s.length > 110 ? v.s.slice(0, 110) + '…' : v.s;
+      return '<button class="tile-row" type="button" data-pick-veille="' + i + '">' +
+        '<span class="tr-main"><span class="tr-t">' + esc(v.t) + ' ' + badge + '</span>' +
+        '<span class="tr-s">' + esc(excerpt) + '</span></span>' +
+        '<span class="tr-arrow">›</span>' +
+      '</button>';
+    }).join('');
+    return '<button class="btn-back" type="button" data-back="menu">← Menu Corriger</button>' +
+      '<h4 class="c-subtitle">Quelle fiche de veille corriger ?</h4>' +
+      '<div class="tile-list">' + rows + '</div>' + footNote();
+  }
+
+  function viewEditVeille(){
+    const v = state.veille[corrigerView.idx];
+    if(!v) return viewVeilleList();
+    return '<button class="btn-back" type="button" data-back="veille">← Fiches de veille</button>' +
+      '<div class="corriger-form">' +
+        '<label class="fld" for="ev-t">Titre de la recherche</label>' +
+        '<input type="text" id="ev-t" value="' + esc(v.t) + '" autocomplete="off">' +
+        '<label class="fld" for="ev-s">Synthèse — ce qui a été trouvé (ou pas)</label>' +
+        '<textarea id="ev-s" style="min-height:120px">' + esc(v.s) + '</textarea>' +
+        '<label class="fld" for="ev-statut">Statut</label>' +
+        '<select id="ev-statut"><option value="1"' + (v.abouti ? ' selected' : '') + '>Retenu</option><option value="0"' + (!v.abouti ? ' selected' : '') + '>Sans résultat</option></select>' +
+      '</div>' +
+      '<div class="corriger-actions"><span class="spacer"></span><button class="btn-danger" type="button" id="ev-delete">Supprimer cette fiche…</button></div>' +
+      footNote();
+  }
+
+  function viewAddVeille(){
+    return '<button class="btn-back" type="button" data-back="menu">← Menu Corriger</button>' +
+      '<h4 class="c-subtitle">Ajouter une fiche de veille</h4>' +
+      '<form id="form-cor-veille" class="corriger-form">' +
+        '<label class="fld" for="av-t">Titre de la recherche *</label>' +
+        '<input type="text" id="av-t" required autocomplete="off" placeholder="Ex. : Le rendement d’un galet en friction">' +
+        '<label class="fld" for="av-s">Synthèse — ce qui a été trouvé (ou pas) *</label>' +
+        '<textarea id="av-s" required style="min-height:120px" placeholder="Sources interrogées, réponse obtenue, décision prise."></textarea>' +
+        '<label class="fld" for="av-statut">Statut</label>' +
+        '<select id="av-statut"><option value="1">Retenu</option><option value="0" selected>Sans résultat</option></select>' +
+        '<div class="corriger-actions"><span class="spacer"></span><button class="btn-save-big" type="submit">＋ Ajouter la fiche</button></div>' +
+      '</form>' + footNote();
+  }
+
+  function wireCorrigerBody(){
+    const b = document.getElementById('corriger-body');
+    if(!b) return;
+
+    b.querySelectorAll('[data-nav]').forEach(el => el.addEventListener('click', () => {
+      const v = el.getAttribute('data-nav');
+      if(v === 'menu') corrigerView = { screen: 'menu', mode: 'project', pid: null, idx: -1 };
+      else if(v.indexOf('projects:') === 0) corrigerView = { screen: 'projects', mode: v.split(':')[1], pid: null, idx: -1 };
+      else if(v === 'add-project') corrigerView = { screen: 'add-project' };
+      else if(v === 'veille') corrigerView = { screen: 'veille' };
+      else if(v === 'add-veille') corrigerView = { screen: 'add-veille' };
+      renderCorriger();
+    }));
+
+    b.querySelectorAll('[data-back]').forEach(el => el.addEventListener('click', () => {
+      const v = el.getAttribute('data-back');
+      if(v === 'menu') corrigerView = { screen: 'menu', mode: 'project', pid: null, idx: -1 };
+      else if(v === 'projects') corrigerView = { screen: 'projects', mode: corrigerView.mode || 'project', pid: null, idx: -1 };
+      else if(v === 'veille') corrigerView = { screen: 'veille' };
+      renderCorriger();
+    }));
+
+    b.querySelectorAll('[data-gh-save]').forEach(el => el.addEventListener('click', publishToGitHub));
+
+    b.querySelectorAll('[data-pick-pid]').forEach(el => el.addEventListener('click', () => {
+      const pid = el.getAttribute('data-pick-pid');
+      corrigerView = { screen: corrigerView.mode === 'steps' ? 'edit-steps' : 'edit-project', mode: corrigerView.mode, pid: pid, idx: -1 };
+      renderCorriger();
+    }));
+
+    b.querySelectorAll('[data-pick-veille]').forEach(el => el.addEventListener('click', () => {
+      corrigerView = { screen: 'edit-veille', pid: null, idx: Number(el.getAttribute('data-pick-veille')) };
+      renderCorriger();
+    }));
+
+    b.querySelectorAll('[data-goto-steps]').forEach(el => el.addEventListener('click', () => {
+      corrigerView = { screen: 'edit-steps', mode: 'steps', pid: el.getAttribute('data-goto-steps'), idx: -1 };
+      renderCorriger();
+    }));
+
+    // Champs du projet : application immédiate (sans reconstruire l'écran)
+    const p = corrigerView.screen === 'edit-project' ? currentProject() : null;
+    if(p){
+      const bind = (id, key) => {
+        const el = document.getElementById(id);
+        if(el) el.addEventListener('input', () => { p[key] = el.value; persistLocal(); });
+      };
+      bind('cp-nom', 'nom'); bind('cp-idee', 'idee'); bind('cp-fin', 'fin'); bind('cp-ouvert', 'ouvert');
+      const delBtn = document.getElementById('cp-delete');
+      if(delBtn) delBtn.addEventListener('click', () => {
+        if(!confirm('Supprimer définitivement le projet « ' + p.nom + ' » et ses ' + p.etapes.length + ' étapes ?')) return;
+        state.projets = state.projets.filter(x => x.id !== p.id);
+        openCards.delete(p.id);
+        renderAll();
+        showToast('Projet supprimé');
+        corrigerView = { screen: 'projects', mode: corrigerView.mode || 'project', pid: null, idx: -1 };
+        renderCorriger();
+      });
+    }
+
+    // Étapes : coches et textes immédiats ; l'ordre reconstruit la liste
+    if(corrigerView.screen === 'edit-steps'){
+      const ps = currentProject();
+      if(ps){
+        b.querySelectorAll('[data-step-ok]').forEach(el => el.addEventListener('change', () => {
+          const i = Number(el.getAttribute('data-step-ok'));
+          if(ps.etapes[i]){ ps.etapes[i].ok = el.checked; persistLocal(); }
+        }));
+        b.querySelectorAll('[data-step-t]').forEach(el => el.addEventListener('input', () => {
+          const i = Number(el.getAttribute('data-step-t'));
+          if(ps.etapes[i]){ ps.etapes[i].t = el.value; persistLocal(); }
+        }));
+        const move = (i, delta) => {
+          const j = i + delta;
+          if(j < 0 || j >= ps.etapes.length) return;
+          const tmp = ps.etapes[i]; ps.etapes[i] = ps.etapes[j]; ps.etapes[j] = tmp;
+          renderAll(); renderCorriger();
+        };
+        b.querySelectorAll('[data-step-up]').forEach(el => el.addEventListener('click', () => move(Number(el.getAttribute('data-step-up')), -1)));
+        b.querySelectorAll('[data-step-down]').forEach(el => el.addEventListener('click', () => move(Number(el.getAttribute('data-step-down')), 1)));
+        b.querySelectorAll('[data-step-del]').forEach(el => el.addEventListener('click', () => {
+          const i = Number(el.getAttribute('data-step-del'));
+          if(!ps.etapes[i]) return;
+          if(!confirm('Supprimer cette étape :\n« ' + ps.etapes[i].t + ' » ?')) return;
+          ps.etapes.splice(i, 1);
+          renderAll(); renderCorriger();
+        }));
+        const addBtn = document.getElementById('cs-add');
+        const newInput = document.getElementById('cs-new');
+        const addStep = () => {
+          const val = (newInput.value || '').trim();
+          if(!val) return;
+          ps.etapes.push({ t: val, ok: false, custom: true });
+          renderAll(); renderCorriger();
+          showToast('Étape ajoutée');
+        };
+        if(addBtn) addBtn.addEventListener('click', addStep);
+        if(newInput) newInput.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); addStep(); } });
+      }
+    }
+
+    // Formulaire « nouveau projet »
+    const formProj = document.getElementById('form-cor-proj');
+    if(formProj) formProj.addEventListener('submit', e => {
+      e.preventDefault();
+      const nom = document.getElementById('np-nom').value.trim();
+      const idee = document.getElementById('np-idee').value.trim();
+      const fin = document.getElementById('np-fin').value.trim();
+      const ouvert = document.getElementById('np-ouvert').value.trim();
+      const etapes = document.getElementById('np-etapes').value.split('\n').map(s => s.trim()).filter(Boolean).map(t => ({ t: t, ok: false, custom: true }));
+      if(!nom || !etapes.length) return;
+      const id = 'p-' + Date.now().toString(36);
+      state.projets.push({ id: id, nom: nom, idee: idee, fin: fin, ouvert: ouvert, etapes: etapes, custom: true });
+      openCards.add(id);
+      renderAll();
+      showToast('Projet « ' + nom + ' » ajouté');
+      corrigerView = { screen: 'menu', mode: 'project', pid: null, idx: -1 };
+      renderCorriger();
+    });
+
+    // Formulaire « nouvelle fiche de veille »
+    const formVeille = document.getElementById('form-cor-veille');
+    if(formVeille) formVeille.addEventListener('submit', e => {
+      e.preventDefault();
+      const t = document.getElementById('av-t').value.trim();
+      const s = document.getElementById('av-s').value.trim();
+      const abouti = document.getElementById('av-statut').value === '1';
+      if(!t || !s) return;
+      state.veille.unshift({ t: t, s: s, abouti: abouti, custom: true });
+      renderAll();
+      showToast('Fiche de veille ajoutée');
+      corrigerView = { screen: 'menu', mode: 'project', pid: null, idx: -1 };
+      renderCorriger();
+    });
+
+    // Champs d’une fiche de veille : application immédiate
+    if(corrigerView.screen === 'edit-veille'){
+      const v = state.veille[corrigerView.idx];
+      if(v){
+        const tEl = document.getElementById('ev-t');
+        const sEl = document.getElementById('ev-s');
+        const stEl = document.getElementById('ev-statut');
+        if(tEl) tEl.addEventListener('input', () => { v.t = tEl.value; persistLocal(); });
+        if(sEl) sEl.addEventListener('input', () => { v.s = sEl.value; persistLocal(); });
+        if(stEl) stEl.addEventListener('change', () => { v.abouti = stEl.value === '1'; persistLocal(); });
+        const delV = document.getElementById('ev-delete');
+        if(delV) delV.addEventListener('click', () => {
+          if(!confirm('Supprimer la fiche de veille « ' + v.t + ' » ?')) return;
+          state.veille.splice(corrigerView.idx, 1);
+          renderAll();
+          showToast('Fiche supprimée');
+          corrigerView = { screen: 'veille' };
+          renderCorriger();
+        });
+      }
+    }
+  }
+
+  function setupCorriger(){
+    document.getElementById('btn-corriger').addEventListener('click', openCorriger);
+    document.getElementById('corriger-close').addEventListener('click', closeCorriger);
+    const overlay = document.getElementById('corriger-overlay');
+    overlay.addEventListener('click', e => { if(e.target === overlay) closeCorriger(); });
+    document.addEventListener('keydown', e => {
+      if(e.key !== 'Escape' || !overlay.classList.contains('on')) return;
+      if(document.querySelector('.modal-bg.on')) return; // une modale est au-dessus : la laisser gérer Échap
+      e.stopPropagation();
+      closeCorriger();
+    }, true);
+  }
+
+  function setupGitHub(){}
+
+  setupCorriger();
+  setupGitHub();
+  renderAll();
+  // Ancre éventuelle dans l'URL (#proj-…) : on déplie tout de suite avec les données locales.
+  openFromHash({ instant: true });
+  loadFromServer().then(() => {
+    // Les données publiées sont arrivées : on rouvre l'ancre si le rendu l'a perdue.
+    openFromHash({ instant: true });
+  });
+  // Le navigateur peut aussi restaurer la position de défilement : on la corrige.
+  window.addEventListener('load', () => openFromHash({ instant: true }));
+  updatePendingUI();
+})();
+</script>
+</body>
+</html>
